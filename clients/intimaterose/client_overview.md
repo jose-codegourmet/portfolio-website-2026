@@ -1,0 +1,1 @@
+Intimate Rose is a health and wellness ecommerce platform focused on pelvic health, menopause support, intimate-care tools, supplements, educational resources, and personalised care. The experience helps customers explore products and solutions based on symptoms while also providing guides, community support, provider information, and online treatment pathways.

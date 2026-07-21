@@ -1,0 +1,40 @@
+{
+  "client_name": "Aged & Charred",
+  "client_logo": "./logo.avif",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://www.agedandcharred.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Shopify",
+    "Theme Kit",
+    "Liquid",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Adobe XD",
+    "Photoshop",
+    "Illustrator"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Elevated Aged & Charred's ecommerce presence with a sharper home experience and tighter product pages that better match the brand's premium outdoor and lifestyle positioning. Storefront optimisations made merchandising easier and helped shoppers move from browsing to purchase with less friction.",
+  "assets": [
+    {
+      "url": "./ac-distillery-holiday-pic.webp",
+      "type": "image"
+    },
+    {
+      "url": "./gel-cleanser-banner_3024x.webp",
+      "type": "image"
+    },
+    {
+      "url": "./Main_Images_Black-1.webp",
+      "type": "image"
+    },
+    {
+      "url": "./Whiskey_Smoker_Lid_Kit_With_Torch_No_Butane.webp",
+      "type": "image"
+    }
+  ]
+}

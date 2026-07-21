@@ -1,0 +1,1 @@
+Netcare is a major private healthcare provider in South Africa with hospitals, specialists, medical and dental centres, emergency services, maternity care, mental-health services, digital appointment tools, hospital pre-admission, and personal healthcare-management experiences such as MyNetcare Online and the Netcare app.

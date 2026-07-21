@@ -1,0 +1,61 @@
+{
+  "client_name": "Iress",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://www.iress.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "React",
+    "Webpack",
+    "Node.js",
+    "CSS",
+    "HTML",
+    "TypeScript",
+    "JavaScript",
+    "Jest",
+    "Cordova",
+    "Playwright",
+    "Docker",
+    "SASS",
+    "Google Analytics",
+    "Buildkite",
+    "Terraform",
+    "Hydrofoil",
+    "PayloadCMS",
+    "Umbraco"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Contributed to Iress' client-facing product ecosystem through micro frontends, testing, iOS build updates, and legacy system maintenance. The work helped keep complex financial-services interfaces dependable while modernising delivery patterns across a large enterprise platform.",
+  "assets": [
+    {
+      "url": "./IMG_4762.PNG",
+      "type": "image"
+    },
+    {
+      "url": "./IMG_4763.PNG",
+      "type": "image"
+    },
+    {
+      "url": "./IMG_4764.JPG",
+      "type": "image"
+    },
+    {
+      "url": "./IMG_4765.PNG",
+      "type": "image"
+    },
+    {
+      "url": "./IMG_4766.PNG",
+      "type": "image"
+    },
+    {
+      "url": "./IMG_4767.PNG",
+      "type": "image"
+    },
+    {
+      "url": "./IMG_4768.PNG",
+      "type": "image"
+    }
+  ]
+}

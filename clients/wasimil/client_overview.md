@@ -1,0 +1,1 @@
+WASIMIL is an all-in-one hotel operations platform designed for the Japanese hospitality industry. It brings together a property-management system, direct booking engine, guest portal, automated check-in, housekeeping, CRM marketing, analytics, accounting reports, revenue management, and system integrations in a single cloud-based product ecosystem.

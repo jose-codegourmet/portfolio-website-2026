@@ -1,0 +1,24 @@
+{
+  "client_name": "Palazzo Flower",
+  "client_logo": "./logo.avif",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://www.palazzo-flower.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Shopify",
+    "Theme Kit",
+    "Liquid",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Adobe XD",
+    "Photoshop",
+    "Illustrator",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Modernised Palazzo Flower's Shopify presence with a Minimog-powered redesign, product-page optimisation, multi-store design work, and an Online Store 1.0 to 2.0 upgrade. The store became easier to merchandise and more aligned with a premium floral ecommerce experience.",
+  "assets": []
+}

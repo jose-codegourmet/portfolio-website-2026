@@ -1,0 +1,37 @@
+{
+  "client_name": "Pacers Running",
+  "client_logo": "./logo.avif",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://runpacers.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Shopify",
+    "Theme Kit",
+    "Liquid",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Adobe XD",
+    "Photoshop",
+    "Illustrator",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Refreshed Pacers Running's Shopify storefront with a stronger home experience, analytics visibility, and an Online Store 2.0 migration. The work gave the brand a more modern merchandising foundation and better insight into how shoppers engage with the store.",
+  "assets": [
+    {
+      "url": "./2024_Collection_header_template-8-min.webp",
+      "type": "image"
+    },
+    {
+      "url": "./22_b89b1493-54d7-4496-8a4d-f15b8a1fa894.webp",
+      "type": "image"
+    },
+    {
+      "url": "./RunHaus-PacersNavyYard-Gallery-2000x1000-4837_90a6cd28-b305-41d7-8ac3-13c17ab2ee2f.webp",
+      "type": "image"
+    }
+  ]
+}

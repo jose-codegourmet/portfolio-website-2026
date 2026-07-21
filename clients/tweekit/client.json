@@ -1,0 +1,40 @@
+{
+  "client_name": "TweekIT",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://tweekit.io/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "React",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Node.js",
+    "npm",
+    "Yarn",
+    "Docker",
+    "ESLint",
+    "Anime.js",
+    "Photoshop",
+    "Illustrator",
+    "WordPress",
+    "MySQL",
+    "SVN",
+    "Gulp",
+    "Go"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Shipped TweekIT product surfaces spanning the main portal, a lightweight frameworkless landing page, and documentation. The work helped the product present itself clearly to new users while keeping core portal functionality accessible and maintainable.",
+  "assets": [
+    {
+      "url": "./Screenshot 2026-07-15 at 1.55.59 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 1.56.42 PM.png",
+      "type": "image"
+    }
+  ]
+}

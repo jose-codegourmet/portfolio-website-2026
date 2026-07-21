@@ -1,0 +1,1 @@
+CPUcoin is a hybrid decentralised computing platform for AI workloads. Its ecosystem combines a multi-model AI hub, a global compute network, file-ingestion services, miner software, account access, and infrastructure designed to connect conventional cloud services with distributed computing capacity.

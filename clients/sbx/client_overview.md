@@ -1,0 +1,1 @@
+SBX is a crypto-focused online entertainment platform combining sportsbook experiences, casino games, live games, original titles, and a VIP programme. The platform supports cryptocurrency-based play and brings multiple high-interaction product areas into a single responsive experience.

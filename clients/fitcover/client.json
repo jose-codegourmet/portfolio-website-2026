@@ -1,0 +1,34 @@
+{
+  "client_name": "Fitcover",
+  "client_logo": "./logo.webp",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://fitcover.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Shopify",
+    "Shopify Plus",
+    "Theme Kit",
+    "Liquid",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Adobe XD",
+    "Photoshop",
+    "Illustrator",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Improved Fitcover's Shopify Plus ecommerce experience across home, product, and multi-store surfaces. Redesign and storefront optimisation work helped the brand present products more clearly, reduce buying friction, and manage multiple storefronts with a more consistent visual and operational standard.",
+  "assets": [
+    {
+      "url": "./Image 1.png",
+      "type": "image"
+    },
+    {
+      "url": "./Web 1920 – 1.png",
+      "type": "image"
+    }
+  ]
+}

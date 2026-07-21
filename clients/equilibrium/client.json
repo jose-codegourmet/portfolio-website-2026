@@ -1,0 +1,62 @@
+{
+  "client_name": "Equilibrium",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://equilibrium.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "WordPress",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "MySQL",
+    "Docker",
+    "SVN",
+    "SASS",
+    "Photoshop",
+    "Illustrator",
+    "Adobe XD",
+    "Gulp",
+    "Webpack",
+    "PHP",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Modernised Equilibrium's WordPress presence by rebuilding themes, plugins, and custom content structures, then migrating the legacy site and MySQL data into the new setup. The migration and CMS work gave the business a cleaner publishing platform and a more maintainable foundation for ongoing content growth.",
+  "assets": [
+    {
+      "url": "./Company.png",
+      "type": "image"
+    },
+    {
+      "url": "./Customer.png",
+      "type": "image"
+    },
+    {
+      "url": "./Homepage.png",
+      "type": "image"
+    },
+    {
+      "url": "./Manufacturing and AEC.png",
+      "type": "image"
+    },
+    {
+      "url": "./News.png",
+      "type": "image"
+    },
+    {
+      "url": "./Partners Overview.png",
+      "type": "image"
+    },
+    {
+      "url": "./Products.png",
+      "type": "image"
+    },
+    {
+      "url": "./Solutions.png",
+      "type": "image"
+    }
+  ]
+}

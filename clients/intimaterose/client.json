@@ -1,0 +1,37 @@
+{
+  "client_name": "Intimate Rose",
+  "client_logo": "./logo.avif",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://www.intimaterose.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Shopify",
+    "Theme Kit",
+    "Liquid",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Adobe XD",
+    "Photoshop",
+    "Illustrator",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Strengthened Intimate Rose's Shopify presentation across home, product, and multi-store experiences. Storefront redesign and optimisation work made sensitive product education clearer, shopping flows smoother, and multi-store management more consistent.",
+  "assets": [
+    {
+      "url": "./Full_Set_Dilators_Lifestyle_Bathroom_1.webp",
+      "type": "image"
+    },
+    {
+      "url": "./Rectangle_48_1.webp",
+      "type": "image"
+    },
+    {
+      "url": "./Rectangle_52_14.webp",
+      "type": "image"
+    }
+  ]
+}

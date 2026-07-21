@@ -1,0 +1,1 @@
+Equilibrium develops content automation, digital-media processing, AI-enablement, and enterprise workflow solutions. Its product ecosystem includes MediaRich content services, automated media workflows, cloud APIs, video tools, and solutions for industries such as retail, healthcare, manufacturing, publishing, hospitality, and the public sector.

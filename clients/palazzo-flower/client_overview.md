@@ -1,0 +1,1 @@
+Palazzo Flower is a luxury ecommerce experience associated with Palazzo Versace Dubai, offering premium floral arrangements, cakes, chocolates, accessories, gift boxes, and curated gift sets. Products can be browsed by category, occasion, and collection, with an editorial presentation built around fashion, gifting, and luxury hospitality.

@@ -1,0 +1,44 @@
+{
+  "client_name": "sympl",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://gosympl.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Next.js",
+    "Webpack",
+    "Azure",
+    "Tailwind CSS",
+    "TypeScript",
+    "JavaScript",
+    "Yarn",
+    "Docker",
+    "Node.js",
+    "npm",
+    "Google Analytics",
+    "ESLint",
+    "Anime.js",
+    "Photoshop",
+    "Illustrator",
+    "OpenAI",
+    "Husky"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Helped Sympl turn a page-builder product vision into a practical platform — combining a builder portal, reusable npm packages, and OpenAI-powered capabilities. The work made content creation more modular and gave the product a stronger technical path for AI-assisted experiences.",
+  "assets": [
+    {
+      "url": "./Screenshot 2026-07-15 at 2.46.16 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.47.57 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.53.37 PM.png",
+      "type": "image"
+    }
+  ]
+}

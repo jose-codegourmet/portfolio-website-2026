@@ -1,0 +1,42 @@
+{
+  "client_name": "SBX",
+  "client_logo": "",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://sbx.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Next.js",
+    "Vercel",
+    "Supabase",
+    "Tailwind CSS",
+    "TypeScript",
+    "JavaScript",
+    "Jest",
+    "Docker",
+    "SASS",
+    "Deno",
+    "Node.js",
+    "npm",
+    "Google Analytics",
+    "Biome",
+    "Strapi",
+    "Algolia Search",
+    "Three.js",
+    "Motion",
+    "Lottie",
+    "Figma",
+    "Photoshop",
+    "Illustrator",
+    "PostgreSQL",
+    "Redis",
+    "RabbitMQ",
+    "PNPM",
+    "PostHog",
+    "Husky"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Built the core of a real-time sports betting platform from the ground up — including the betting module, chat system, tiers engine, and Strapi-backed content layer. The result was a scalable, feature-rich product that gave the client a launchable foundation for a competitive gaming experience.",
+  "assets": []
+}

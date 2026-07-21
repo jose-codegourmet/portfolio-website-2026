@@ -1,0 +1,49 @@
+{
+  "client_name": "CPUcoin",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://cpucoin.io/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "React",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Node.js",
+    "npm",
+    "WordPress",
+    "MySQL",
+    "Go",
+    "Docker",
+    "SVN",
+    "SASS",
+    "Photoshop",
+    "Illustrator",
+    "Adobe XD",
+    "Webpack",
+    "PHP",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Delivered specialised tooling and frontend infrastructure for CPUcoin, including an image generation portal, Go-based scripts, and a lightweight React-inspired approach tailored to project constraints. The work helped the team ship creative tools and product experiences without waiting on heavier stacks.",
+  "assets": [
+    {
+      "url": "./Step 1 – 2.png",
+      "type": "image"
+    },
+    {
+      "url": "./Step 1 – 9.png",
+      "type": "image"
+    },
+    {
+      "url": "./Web 1920 – 1 -1 .png",
+      "type": "image"
+    },
+    {
+      "url": "./Web 1920 – 1.png",
+      "type": "image"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "client_name": "Netcare",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://www.netcare.co.za/"
+  ],
+  "client_role": "",
+  "techstack": [
+    ".NET",
+    "Gulp",
+    "SASS",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Figma",
+    "Webpack"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Expanded Netcare's digital hospital presence by building pages for the organisation and the hospitals underneath it. The work helped patients and visitors find clearer, more consistent information across a large healthcare network website.",
+  "assets": [
+    {
+      "url": "./Screenshot 2026-07-15 at 2.53.37 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 3.02.33 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 3.02.48 PM.png",
+      "type": "image"
+    }
+  ]
+}

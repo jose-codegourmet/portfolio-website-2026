@@ -1,0 +1,49 @@
+{
+  "client_name": "HANGTIME Gear",
+  "client_logo": "./logo.avif",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://www.hangtimegear.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Shopify",
+    "Theme Kit",
+    "Liquid",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Adobe XD",
+    "Photoshop",
+    "Illustrator",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Sharpened Hangtime Gear's Shopify storefront through home and product page redesigns, app management, and broader shop optimisation. The work helped the brand present gear more confidently and keep store operations more reliable as campaigns and catalogues evolved.",
+  "assets": [
+    {
+      "url": "./Haj-Sierras1.webp",
+      "type": "image"
+    },
+    {
+      "url": "./Screen_Shot_2021-11-26_at_10.53.27_AM.jpeg",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 1.56.42 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.00.57 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.01.33 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.01.58 PM.png",
+      "type": "image"
+    }
+  ]
+}

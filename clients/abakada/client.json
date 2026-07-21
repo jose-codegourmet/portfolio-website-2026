@@ -1,0 +1,38 @@
+{
+  "client_name": "Abakada",
+  "client_logo": "./logo.jpg",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://abkdco.com/",
+    "https://www.instagram.com/abkdco"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Shopify",
+    "Theme Kit",
+    "Liquid",
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Helped translate Abakada's brand identity into a cleaner, more launch-ready Shopify experience. Consultation and storefront optimisation gave the team a clearer path to fix friction in the buying journey and a more maintainable foundation for future collection drops and brand campaigns.",
+  "assets": [
+    {
+      "url": "./683524794_18366088387230926_5099157329048754714_n.jpg",
+      "type": "image"
+    },
+    {
+      "url": "./683632793_18366088363230926_3833008247866557167_n.jpg",
+      "type": "image"
+    },
+    {
+      "url": "./727940663_18374099038230926_4566628077580258138_n.jpg",
+      "type": "image"
+    },
+    {
+      "url": "./729929428_18374353291230926_5951351368417810462_n.jpg",
+      "type": "image"
+    }
+  ]
+}

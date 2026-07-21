@@ -1,0 +1,33 @@
+{
+  "client_name": "LXTeam",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://joseadrianbuctuanon.dev/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Next.js",
+    "Vercel",
+    "Supabase",
+    "Tailwind CSS",
+    "TypeScript",
+    "JavaScript",
+    "Jest",
+    "Docker",
+    "SASS",
+    "Biome"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Delivered and modernised LXToto's Lotto Hong Kong raffle application on a Next.js stack, fixing issues and upgrading tooling as part of the process. The result was a cleaner, more maintainable product foundation with better development standards via Biome and framework upgrades.",
+  "assets": [
+    {
+      "url": "./Banners (Casino).jpg",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.59.05 PM.png",
+      "type": "image"
+    }
+  ]
+}

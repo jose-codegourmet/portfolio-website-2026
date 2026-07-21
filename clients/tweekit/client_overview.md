@@ -1,0 +1,1 @@
+TweekIT is a universal media and file-conversion platform designed for AI and automated workflows. It provides APIs, documentation, an MCP server, demos, and conversion tools that normalise many file types into assets that can be accepted and processed more reliably by AI products, websites, and no-code workflows.

@@ -1,0 +1,45 @@
+{
+  "client_name": "WASIMIL",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://www.wasimil.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "React",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Material UI",
+    "Node.js",
+    "npm",
+    "Yarn",
+    "Docker",
+    "ESLint",
+    "Photoshop",
+    "Illustrator",
+    "WordPress",
+    "MySQL",
+    "PHP",
+    "Gulp",
+    "Google Analytics",
+    "Adobe XD"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Delivered both Wasimil's marketing presence and its internal hotel management application — a WordPress marketing site plus a Material UI React app for operations. The combination gave the business a public-facing brand surface and a practical toolset for day-to-day hotel management workflows.",
+  "assets": [
+    {
+      "url": "./Screenshot 2026-07-15 at 2.24.29 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.24.34 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.24.41 PM.png",
+      "type": "image"
+    }
+  ]
+}

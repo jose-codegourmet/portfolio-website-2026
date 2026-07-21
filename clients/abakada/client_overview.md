@@ -1,0 +1,1 @@
+Abakada is a Filipino-designed apparel and streetwear brand offering collection-based releases across hoodies, outerwear, T-shirts, bottoms, and accessories. Its ecommerce experience supports limited or pre-order product drops, international shopping, editorial product presentation, and a strong visual identity influenced by Filipino culture and contemporary streetwear.

@@ -1,0 +1,1 @@
+Fitcover is an Australian beauty and skincare brand built around sweat-resistant products for active lifestyles. Its international ecommerce experience includes foundations, makeup, skincare, body products, product bundles, samples, and a shade-finder journey designed to help customers choose suitable products online.

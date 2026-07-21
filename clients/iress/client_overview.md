@@ -1,0 +1,1 @@
+Iress is a global financial technology company providing software for financial advisers, wealth and investment managers, traders, lenders, and mortgage professionals. Its product ecosystem covers financial advice, trading and market data, investment management, connectivity, reporting, and other workflows used by financial-services organisations.

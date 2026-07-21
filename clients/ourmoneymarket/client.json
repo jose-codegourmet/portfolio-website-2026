@@ -1,0 +1,43 @@
+{
+  "client_name": "OurMoneyMarket",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://ourmoneymarket.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Next.js",
+    "Azure",
+    "Prisma",
+    "Tailwind CSS",
+    "TypeScript",
+    "JavaScript",
+    "Jest",
+    "Docker",
+    "SASS",
+    "Motion",
+    "GSAP",
+    "Lottie",
+    "Figma",
+    "Photoshop",
+    "Illustrator",
+    "PNPM"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Improved OurMoneyMarket's digital lending journey by shipping a clearer dashboard experience, a long-form loan application flow, and meaningful page-speed work. The result was a more usable borrower-facing product that felt faster and easier to complete during high-stakes financial decisions.",
+  "assets": [
+    {
+      "url": "./Screenshot 2026-07-15 at 2.13.04 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.13.29 PM.png",
+      "type": "image"
+    },
+    {
+      "url": "./Screenshot 2026-07-15 at 2.39.02 PM.png",
+      "type": "image"
+    }
+  ]
+}

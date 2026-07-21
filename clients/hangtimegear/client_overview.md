@@ -1,0 +1,1 @@
+HANGTIME Gear is an outdoor-accessories brand best known for the KOALA smartphone harness, a product designed to protect phones from drops during climbing, skiing, hiking, cycling, watersports, travel, and other active use cases. The storefront combines direct-response ecommerce, product education, reviews, press coverage, use-case content, and community storytelling.

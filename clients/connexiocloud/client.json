@@ -1,0 +1,27 @@
+{
+  "client_name": "ConneXio Cloud",
+  "client_logo": "./logo.png",
+  "client_overview": "./client_overview.md",
+  "client_link": [
+    "https://connexiocloud.com/"
+  ],
+  "client_role": "",
+  "techstack": [
+    "Webpack",
+    "React",
+    "PostgreSQL",
+    "SASS",
+    "AWS",
+    "MongoDB",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Monorepo",
+    "Node.js",
+    "npm",
+    "Google Analytics"
+  ],
+  "major_features": "./major_features.md",
+  "business_impact": "Strengthened ConneXio Cloud's platform by building reusable organisation packages and a shared design system that multiple portals could consume. The result was a more consistent UI language, faster feature delivery across products, and a cleaner monorepo foundation for ongoing platform work.",
+  "assets": []
+}

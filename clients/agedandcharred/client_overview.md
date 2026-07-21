@@ -1,0 +1,1 @@
+Aged & Charred is an ecommerce brand focused on home-bar and craft-cocktail products, including whiskey smoker kits, cocktail smokers, old fashioned mixes, glassware, wood chips, display products, and gift-ready sets. The storefront combines product education, recipes, brand storytelling, reviews, and direct-to-consumer shopping.

@@ -1,0 +1,1 @@
+OurMoneyMarket is an Australian digital lending platform focused on simple, fast, fixed-rate personal loans. Its online experience helps customers explore loan purposes, check eligibility, receive personalised rate information, and move through a largely digital application journey with clear repayment and fee information.

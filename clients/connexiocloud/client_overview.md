@@ -1,0 +1,1 @@
+ConneXio Cloud is an AI-enabled business communication, CRM, and automation platform. It brings calls, messages, prospect information, communication history, AI analysis, automations, and CRM workflows into an omnichannel interface intended to reduce tool fragmentation and simplify customer-facing operations.

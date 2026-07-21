@@ -1,0 +1,1 @@
+sympl is a recruitment-marketing platform that helps medium and large organisations reach passive candidates through targeted social-media advertising. Users can create campaigns, define candidate profiles, manage budgets, screen applicants, and review campaign analytics without needing specialist marketing experience.
