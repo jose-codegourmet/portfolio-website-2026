@@ -7,6 +7,7 @@ import { PanelLeftIcon } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/components/button/Button";
 import { Input } from "@/components/input/Input";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll/RevealOnScroll";
 import { Separator } from "@/components/separator/Separator";
 import {
   Sheet,
@@ -348,7 +349,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<typeof S
   );
 }
 
-function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarContent({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
@@ -358,7 +359,9 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
         className,
       )}
       {...props}
-    />
+    >
+      <RevealOnScroll>{children}</RevealOnScroll>
+    </div>
   );
 }
 

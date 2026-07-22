@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { buttonVariants } from "@/components/button/Button";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll/RevealOnScroll";
 import {
   Sheet,
   SheetContent,
@@ -138,48 +139,50 @@ function Header({ className, defaultMobileOpen = false }: HeaderProps) {
         className,
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Logo />
-        <NavLinks className="hidden lg:flex" />
-        <HeaderActions className="hidden lg:flex" />
+      <RevealOnScroll delay={0.05}>
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Logo />
+          <NavLinks className="hidden lg:flex" />
+          <HeaderActions className="hidden lg:flex" />
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle />
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger
-              className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-11")}
-              aria-label="Open menu"
-            >
-              <Menu className="size-5" />
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-full max-w-sm border-l border-border bg-background"
-            >
-              <SheetHeader>
-                <SheetTitle className="font-mono text-sm">{SITE.shortName}</SheetTitle>
-              </SheetHeader>
-              <div className="flex flex-col gap-8 px-4 pb-8">
-                <NavLinks
-                  className="flex-col items-start gap-2 [&_a]:px-0 [&_a]:text-2xl [&_a]:normal-case [&_a]:tracking-tight"
-                  onNavigate={() => setMobileOpen(false)}
-                />
-                <Link
-                  href={ROUTES.inquire}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "h-12 w-full rounded-none bg-foreground text-background",
-                  )}
-                >
-                  Start a conversation
-                </Link>
-                <p className="font-mono text-xs text-muted-foreground">{SITE.availability}</p>
-              </div>
-            </SheetContent>
-          </Sheet>
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger
+                className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-11")}
+                aria-label="Open menu"
+              >
+                <Menu className="size-5" />
+              </SheetTrigger>
+              <SheetContent
+                side="right"
+                className="w-full max-w-sm border-l border-border bg-background"
+              >
+                <SheetHeader>
+                  <SheetTitle className="font-mono text-sm">{SITE.shortName}</SheetTitle>
+                </SheetHeader>
+                <div className="flex flex-col gap-8 px-4 pb-8">
+                  <NavLinks
+                    className="flex-col items-start gap-2 [&_a]:px-0 [&_a]:text-2xl [&_a]:normal-case [&_a]:tracking-tight"
+                    onNavigate={() => setMobileOpen(false)}
+                  />
+                  <Link
+                    href={ROUTES.inquire}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "h-12 w-full rounded-none bg-foreground text-background",
+                    )}
+                  >
+                    Start a conversation
+                  </Link>
+                  <p className="font-mono text-xs text-muted-foreground">{SITE.availability}</p>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
-      </div>
+      </RevealOnScroll>
     </header>
   );
 }
