@@ -29,6 +29,10 @@ export const PAGE_SEO = {
     description:
       "Product engineering, frontend systems, AI & automation, Shopify & commerce, and custom platform integrations.",
   },
+  labs: {
+    title: `Labs — ${SITE.name}`,
+    description: "Open-source templates for marketing sites and full-stack monorepos.",
+  },
   inquire: {
     title: `Inquire — ${SITE.name}`,
     description: `Start a conversation about a role, project, or collaboration. Email ${SITE.email}.`,

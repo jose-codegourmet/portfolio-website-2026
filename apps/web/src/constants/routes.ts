@@ -4,6 +4,7 @@ export const ROUTES = {
   project: (slug: string) => `/work/${slug}`,
   capabilities: "/capabilities",
   about: "/about",
+  labs: "/labs",
   inquire: "/inquire",
   privacy: "/privacy",
 } as const;
