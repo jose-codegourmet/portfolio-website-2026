@@ -191,4 +191,11 @@
       animation: none;
     }
   }
+
+  .sky-world-gradient {
+    background: linear-gradient(180deg, #7ec8ff 0%, #bde4ff 40%, #f2f0e8 100%);
+  }
+  .dark .sky-world-gradient {
+    background: linear-gradient(180deg, #0a1628 0%, #101c2e 50%, #10110f 100%);
+  }
 }
