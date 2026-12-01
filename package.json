@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
+    "dev:jabdev": "pnpm --filter jabdev dev",
+    "build:jabdev": "pnpm --filter jabdev build",
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "pnpm -r typecheck",
