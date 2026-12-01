@@ -11,6 +11,11 @@ const WORDS = [
   "Custom Platforms",
 ];
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+/* gap left in the text for each separator; an SVG glyph is drawn into it (a text star turns into
+   a colour emoji on iOS and differs per font) */
+const GAP = "\u2003";
+const SEP = `\u00a0${GAP}\u00a0`;
+const NS = "http://www.w3.org/2000/svg";
 
 /** Sine-wave text marquee drawn along an SVG path. */
 export function Wave() {
@@ -18,13 +23,16 @@ export function Wave() {
   const pathRef = useRef<SVGPathElement>(null);
   const textRef = useRef<SVGTextElement>(null);
   const tpRef = useRef<SVGTextPathElement>(null);
+  const sepRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const svg = svgRef.current;
     const path = pathRef.current;
     const txt = textRef.current;
     const tp = tpRef.current;
-    if (!svg || !path || !txt || !tp) return;
+    const seps = sepRef.current;
+    if (!svg || !path || !txt || !tp || !seps) return;
+    let marks: { i: number; el: SVGUseElement }[] = [];
     let unit = 0;
     let offset = 0;
     let fs = 64;
@@ -43,13 +51,47 @@ export function Wave() {
       path.setAttribute("d", d);
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
       txt.setAttribute("font-size", fs.toFixed(1));
-      const one = WORDS.map((wd) => `<tspan>${esc(wd)}</tspan><tspan class="s"> ✳ </tspan>`).join(
-        "",
-      );
+      const one = WORDS.map(
+        (wd) => `<tspan>${esc(wd)}</tspan><tspan class="s">${SEP}</tspan>`,
+      ).join("");
       tp.innerHTML = one;
       unit = txt.getComputedTextLength() || w;
       const reps = Math.ceil((path.getTotalLength() + unit) / unit) + 1;
       tp.innerHTML = one.repeat(reps);
+      /* one glyph per gap character */
+      const size = fs * 0.62;
+      seps.replaceChildren();
+      marks = [];
+      const all = tp.textContent ?? "";
+      for (let i = all.indexOf(GAP); i !== -1; i = all.indexOf(GAP, i + 1)) {
+        const el = document.createElementNS(NS, "use");
+        el.setAttribute("href", "#g-ast");
+        el.setAttribute("width", size.toFixed(1));
+        el.setAttribute("height", size.toFixed(1));
+        el.setAttribute("x", (-size / 2).toFixed(1));
+        el.setAttribute("y", (-size / 2 - fs * 0.34).toFixed(1));
+        seps.appendChild(el);
+        marks.push({ i, el });
+      }
+      place();
+    };
+    /* move each glyph onto its gap: centre of the character, rotated with the curve */
+    const place = () => {
+      for (const m of marks) {
+        try {
+          const a = txt.getStartPositionOfChar(m.i);
+          const b = txt.getEndPositionOfChar(m.i);
+          const r = txt.getRotationOfChar(m.i);
+          m.el.setAttribute(
+            "transform",
+            `translate(${((a.x + b.x) / 2).toFixed(1)} ${((a.y + b.y) / 2).toFixed(1)}) rotate(${r.toFixed(1)})`,
+          );
+          m.el.style.display = "";
+        } catch {
+          /* off the end of the path: not rendered */
+          m.el.style.display = "none";
+        }
+      }
     };
     build();
     document.fonts?.ready.then(build);
@@ -72,6 +114,7 @@ export function Wave() {
         if (visible && unit) {
           offset = (offset + fs * 1.4 * dt * (1 + scrollBoost())) % unit;
           tp.setAttribute("startOffset", String(-offset));
+          place();
         }
         raf = requestAnimationFrame(loop);
       };
@@ -98,6 +141,7 @@ export function Wave() {
         <text id="wave-text" ref={textRef}>
           <textPath href="#wave-path" id="wave-tp" ref={tpRef} />
         </text>
+        <g className="wave-seps" ref={sepRef} />
       </svg>
     </div>
   );

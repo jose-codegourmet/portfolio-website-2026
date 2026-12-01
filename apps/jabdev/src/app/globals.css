@@ -728,7 +728,7 @@ html.case-open { overflow: hidden; }
 .wave { border-bottom: 1px solid var(--grid); overflow: hidden; }
 .wave svg { display: block; width: 100%; height: auto; }
 .wave text { font-family: var(--display); font-weight: 600; letter-spacing: -0.03em; text-transform: uppercase; fill: var(--fg); }
-.wave tspan.s { fill: var(--signal); stroke: color-mix(in srgb, var(--fg) 30%, transparent); stroke-width: 1px; }
+.wave-seps { color: var(--signal); }
 .wave-guide { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
 
 /* Wordmark carousel: centered intro, uniform General Sans wordmarks, no boxes */
