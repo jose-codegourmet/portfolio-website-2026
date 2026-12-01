@@ -20,7 +20,7 @@ export const CAPS: Capability[] = [
     tags: ["SaaS", "Dashboards", "Design systems", "APIs"],
     emoji: "1f6e0_fe0f",
     work: ["Chatsi AI", "SBX", "OurMoneyMarket"],
-    charAlt: "stacking app-screen blocks",
+    charAlt: "stacking app-screen blocks while Johnny the dachshund pushes one up",
   },
   {
     n: "02",
@@ -29,7 +29,7 @@ export const CAPS: Capability[] = [
     tags: ["React", "Next.js", "TypeScript", "Motion"],
     emoji: "26a1",
     work: ["OurMoneyMarket", "Iress", "Sympl"],
-    charAlt: "reaching out with a spark in hand",
+    charAlt: "holding a spark as Johnny the dachshund leaps for it",
   },
   {
     n: "03",
@@ -38,7 +38,7 @@ export const CAPS: Capability[] = [
     tags: ["Shopify OS 2", "Liquid", "Performance", "Metafields"],
     emoji: "1f4e6",
     work: ["Hangtime Gear", "Fitcover", "Intimate Rose"],
-    charAlt: "carrying delivery boxes and shopping bags",
+    charAlt: "carrying boxes and bags, Johnny the dachshund popping out of a box",
   },
   {
     n: "04",
@@ -47,7 +47,7 @@ export const CAPS: Capability[] = [
     tags: ["Salesforce", "GraphQL", "PostgreSQL", "Integrations"],
     emoji: "2699_fe0f",
     work: ["OurMoneyMarket", "SBX", "Sympl"],
-    charAlt: "plugging two cables together",
+    charAlt: "plugging two cables together, Johnny the dachshund carrying a third",
   },
   {
     n: "05",
@@ -56,7 +56,7 @@ export const CAPS: Capability[] = [
     tags: ["Chat UX", "Training data", "Multi-tenant", "Observability"],
     emoji: "1f916",
     work: ["Chatsi AI", "TweekIT"],
-    charAlt: "high-fiving a friendly robot",
+    charAlt: "high-fiving a friendly robot with Johnny the dachshund joining in",
   },
   {
     n: "06",
@@ -65,7 +65,7 @@ export const CAPS: Capability[] = [
     tags: ["Design systems", "Prototyping", "Motion", "Figma to code"],
     emoji: "270f_fe0f",
     work: ["ConneXio Cloud", "Sympl", "Fitcover"],
-    charAlt: "holding a giant pencil among color swatches",
+    charAlt: "holding a giant pencil, Johnny the dachshund carrying a swatch",
   },
 ];
 

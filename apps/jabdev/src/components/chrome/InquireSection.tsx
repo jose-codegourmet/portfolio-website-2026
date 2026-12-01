@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GREETINGS, nextGreeting } from "@/data/greetings";
 import { EMAIL } from "@/data/site";
+import { CONTACT_VOXELS } from "@/data/voxels";
 import { prefersReducedMotion } from "@/lib/motion";
+import { VoxelField } from "../effects/VoxelField";
 import { Emo } from "../ui/Glyph";
 import { GlyphText } from "../ui/GlyphText";
 import { SocialLinks } from "../ui/Socials";
+import { RiveWave } from "./RiveWave";
 
 /** Contact footer shown under every page. */
 export function InquireSection() {
   const mail = useRef<HTMLAnchorElement>(null);
   const [copyLabel, setCopyLabel] = useState("Copy email");
+  const [greet, setGreet] = useState({ n: 0, i: 0 });
 
   useEffect(() => {
     const el = mail.current;
@@ -52,16 +57,22 @@ export function InquireSection() {
 
   return (
     <section className="inq x" id="inquire" aria-labelledby="inq-h">
+      <VoxelField layout={CONTACT_VOXELS} />
       <div className="wrap">
         <figure className="inq-figure">
-          <div className="rig" role="img" aria-label="Jose Adrian's character waving hello">
-            {/* biome-ignore lint/performance/noImgElement: two layers of one rig, animated by CSS */}
-            <img className="rig-body" src="/wave-rig.webp" width={900} height={1232} alt="" />
-            {/* biome-ignore lint/performance/noImgElement: two layers of one rig, animated by CSS */}
-            <img className="rig-arm" src="/wave-rig.webp" width={900} height={1232} alt="" />
-          </div>
-          <span className="inq-hi">
-            Hi there! <Emo e="1f44b" />
+          <button
+            type="button"
+            className="rig-btn"
+            aria-label="Say hi to Jose"
+            onClick={() => setGreet((g) => nextGreeting(g))}
+          >
+            <RiveWave expression={GREETINGS[greet.i][1]} />
+          </button>
+          <span className="inq-hi" role="status">
+            <span key={greet.n} className="inq-hi-t">
+              {GREETINGS[greet.i][0]}
+            </span>{" "}
+            <Emo e="1f44b" />
           </span>
         </figure>
         <h2 className="inq-h" id="inq-h" aria-label="Let's talk">

@@ -81,6 +81,7 @@ export function GlyphText({
       ref={ref}
       id={id}
       className={cls}
+      data-gs=""
       aria-label={ariaHidden ? undefined : text}
       aria-hidden={ariaHidden || undefined}
     >

@@ -1,45 +1,79 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
-/** Background character that follows the whole page, revealing head to feet as you scroll. */
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+/**
+ * The falling cast: Jose and Johnny stay fixed to the viewport and drift through the whole page,
+ * each at its own speed (GSAP ScrollTrigger, scrubbed), with a little pointer parallax.
+ */
 export function BgChar() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    let mx = 0;
-    let my = 0;
-    let tx = 0;
-    let ty = 0;
-    let raf = 0;
-    const onMove = (e: PointerEvent) => {
-      mx = e.clientX / window.innerWidth - 0.5;
-      my = e.clientY / window.innerHeight - 0.5;
-    };
-    const loop = () => {
-      tx += (mx - tx) * 0.05;
-      ty += (my - ty) * 0.05;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      const travel = Math.max(0, el.offsetHeight - window.innerHeight * 0.9);
-      el.style.transform = `translate3d(${(tx * -28).toFixed(1)}px, ${(-p * travel + ty * -18).toFixed(1)}px, 0)`;
-      raf = requestAnimationFrame(loop);
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    raf = requestAnimationFrame(loop);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      const jose = root.current?.querySelector<HTMLElement>(".bg-char-move");
+      const johnny = root.current?.querySelector<HTMLElement>(".johnny");
+      if (!jose || !johnny) return;
+
+      /* scroll: Jose reveals head to feet; Johnny drops faster and tumbles */
+      const joseTravel = () => Math.max(0, jose.offsetHeight - window.innerHeight * 0.9);
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
+        })
+        .to(jose, { y: () => -joseTravel(), ease: "none" }, 0)
+        .to(
+          johnny,
+          { y: () => -joseTravel() * 1.9 - window.innerHeight * 0.4, rotate: -38, ease: "none" },
+          0,
+        );
+
+      /* pointer parallax on inner wrappers so it never fights the scroll tween */
+      const jx = gsap.quickTo(".bg-char-par", "x", { duration: 1.2, ease: "power3" });
+      const jy = gsap.quickTo(".bg-char-par", "y", { duration: 1.2, ease: "power3" });
+      const dx = gsap.quickTo(".johnny-par", "x", { duration: 0.9, ease: "power3" });
+      const dy = gsap.quickTo(".johnny-par", "y", { duration: 0.9, ease: "power3" });
+      const onMove = (e: PointerEvent) => {
+        const mx = e.clientX / window.innerWidth - 0.5;
+        const my = e.clientY / window.innerHeight - 0.5;
+        jx(mx * -28);
+        jy(my * -18);
+        dx(mx * -46);
+        dy(my * -30);
+      };
+      window.addEventListener("pointermove", onMove, { passive: true });
+      return () => window.removeEventListener("pointermove", onMove);
+    },
+    { scope: root },
+  );
+
   return (
-    <div className="bg-char" aria-hidden="true">
-      <div className="bg-char-move" id="bgchar" ref={ref}>
-        <div className="drop">
-          {/* biome-ignore lint/performance/noImgElement: decorative full-height art sized by CSS */}
-          <img className="bob" src="/jab-fall.webp" width={1040} height={1272} alt="" />
+    <div className="bg-char" aria-hidden="true" ref={root}>
+      <div className="bg-char-move" id="bgchar">
+        <div className="bg-char-par">
+          <div className="drop">
+            {/* biome-ignore lint/performance/noImgElement: decorative full-height art sized by CSS */}
+            <img className="bob" src="/jab-fall.webp" width={1040} height={1272} alt="" />
+          </div>
+        </div>
+      </div>
+      <div className="johnny">
+        <div className="johnny-par">
+          {/* biome-ignore lint/performance/noImgElement: decorative cutout sized by CSS */}
+          <img src="/johnny-fall.webp" width={1000} height={708} alt="" draggable={false} />
         </div>
       </div>
     </div>

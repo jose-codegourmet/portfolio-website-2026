@@ -20,6 +20,12 @@ const CLICKY =
   ".pill, .tab, .item > button, .cap-tile, .ring, .socials, input, textarea, .card .media, .pg-card-media";
 
 type Box = { l: number; t: number; r: number; b: number };
+
+/**
+ * A hand-placed voxel. Measured in units of the field's width so it scales with the viewport:
+ * x and s are fractions of the width, y is the distance below the anchor's top edge.
+ */
+export type VoxPlacement = { anchor: string; x: number; y: number; s: number; depth: Depth };
 type Item = { el: HTMLDivElement; y: number; k: number; m: number };
 
 const rectOf = (el: Element) => {
@@ -36,10 +42,11 @@ const pick = (): Depth => {
 };
 
 /**
- * Voxel accents scattered over the parent <main> in three depths (blurred far, crisp near),
- * placed without overlapping content, with scroll + pointer parallax.
+ * Voxel accents over the parent element in three depths (blurred far, crisp near), with scroll +
+ * pointer parallax. With `layout` they sit exactly where placed; without it they scatter at
+ * random without overlapping content.
  */
-export function VoxelField() {
+export function VoxelField({ layout }: { layout?: VoxPlacement[] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,6 +85,24 @@ export function VoxelField() {
       field.replaceChildren();
       items = [];
       if (W < 300) return;
+      let bag: string[] = [];
+      const spawn = (n: number, d: Depth, x: number, y: number, s: number, top: number) => {
+        if (!bag.length) bag = ALL.slice().sort(() => Math.random() - 0.5);
+        const name = bag.pop();
+        const cfg = DEPTH[d];
+        const el = document.createElement("div");
+        el.className = `vox vox-${d} in`;
+        el.style.cssText = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--s:${s.toFixed(0)}px;--r:${(Math.random() * 44 - 22).toFixed(1)}deg;--d:${(3.2 + Math.random() * 3.4).toFixed(2)}s;--dl:${(-Math.random() * 4).toFixed(2)}s;--ad:${(Math.min(n, 8) * 0.07).toFixed(2)}s`;
+        const img = document.createElement("img");
+        img.src = `/vox/${name}.webp`;
+        img.alt = "";
+        img.draggable = false;
+        img.loading = "lazy";
+        el.appendChild(img);
+        field.appendChild(el);
+        items.push({ el, y: y + s / 2 + top + window.scrollY, k: cfg.k, m: cfg.k * 2.4 });
+      };
+
       const ox = hr.left;
       const oy = hr.top;
       const collect = (sel: string): Box[] =>
@@ -94,6 +119,42 @@ export function VoxelField() {
       const textObs = collect(TEXT_ONLY);
       const clickObs = textObs.concat(collect(CLICKY));
       const obs = collect(OBST);
+
+      /* hand-placed: keep each voxel's spot, but slide it outward (away from the page centre)
+         until it clears text and controls, with room for its parallax drift */
+      if (layout) {
+        const vh = window.innerHeight;
+        layout.forEach((p, n) => {
+          const a = document.querySelector(p.anchor);
+          if (!a) return;
+          const s = p.s * W;
+          const y = a.getBoundingClientRect().top - oy + p.y * W;
+          const pad = 28;
+          const drift = DEPTH[p.depth].k * vh * 0.2;
+          const clear = (x: number) =>
+            !obs.some(
+              (b) =>
+                !(
+                  x + s + pad < b.l ||
+                  x - pad > b.r ||
+                  y + s + pad + drift < b.t ||
+                  y - pad - drift > b.b
+                ),
+            );
+          const min = 8;
+          const max = W - s - 8;
+          let x = Math.min(max, Math.max(min, p.x * W));
+          if (!clear(x)) {
+            const dir = x + s / 2 < W / 2 ? -1 : 1;
+            let nx = x;
+            while (nx >= min && nx <= max && !clear(nx)) nx += dir * 12;
+            x = Math.min(max, Math.max(min, nx));
+          }
+          spawn(n, p.depth, x, y, s, oy);
+        });
+        update();
+        return;
+      }
       const ch = host.id === "top" ? document.querySelector(".bg-char img") : null;
       if (ch) {
         const c = ch.getBoundingClientRect();
@@ -112,13 +173,10 @@ export function VoxelField() {
       const base = Math.max(64, Math.min(124, W * 0.072));
       const target = Math.round(Math.min(46, Math.max(8, H / 520)));
       const placed: Box[] = [];
-      let bag: string[] = [];
       for (let n = 0, guard = 0; n < target && guard < target * 5; guard++) {
         const d = pick();
         const cfg = DEPTH[d];
         const s = base * cfg.sz * (0.85 + Math.random() * 0.3);
-        if (!bag.length) bag = ALL.slice().sort(() => Math.random() - 0.5);
-        const name = bag.pop();
         const band = (n + Math.random()) / target;
         for (let t = 0; t < 160; t++) {
           const x = 8 + Math.random() * (W - s - 16);
@@ -133,17 +191,7 @@ export function VoxelField() {
           if (placed.some((p) => hit({ l: p.l - pad, t: p.t - pad, r: p.r + pad, b: p.b + pad })))
             continue;
           placed.push(box);
-          const el = document.createElement("div");
-          el.className = `vox vox-${d} in`;
-          el.style.cssText = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--s:${s.toFixed(0)}px;--r:${(Math.random() * 44 - 22).toFixed(1)}deg;--d:${(3.2 + Math.random() * 3.4).toFixed(2)}s;--dl:${(-Math.random() * 4).toFixed(2)}s;--ad:${(Math.min(n, 8) * 0.07).toFixed(2)}s`;
-          const img = document.createElement("img");
-          img.src = `/vox/${name}.webp`;
-          img.alt = "";
-          img.draggable = false;
-          img.loading = "lazy";
-          el.appendChild(img);
-          field.appendChild(el);
-          items.push({ el, y: y + s / 2 + oy + window.scrollY, k: cfg.k, m: cfg.k * 2.4 });
+          spawn(n, d, x, y, s, oy);
           n++;
           break;
         }
@@ -177,7 +225,7 @@ export function VoxelField() {
       window.removeEventListener("scroll", queue);
       window.removeEventListener("pointermove", onMove);
     };
-  }, []);
+  }, [layout]);
 
   return <div className="vox-field" aria-hidden="true" ref={ref} />;
 }

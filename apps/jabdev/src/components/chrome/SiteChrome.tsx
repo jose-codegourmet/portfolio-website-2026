@@ -1,5 +1,6 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
@@ -9,8 +10,6 @@ import { Glyph } from "../ui/Glyph";
 import { SocialLinks } from "../ui/Socials";
 import { FaceDialog } from "./FaceDialog";
 import { MenuFace } from "./MenuFace";
-
-const smooth = (): ScrollBehavior => (prefersReducedMotion() ? "auto" : "smooth");
 
 /** Header, fullscreen menu, avatar dialog, and the page-level html classes they drive. */
 export function SiteChrome() {
@@ -24,6 +23,27 @@ export function SiteChrome() {
   const menuWasOpen = useRef(false);
 
   const closeFace = useCallback(() => setFaceOpen(false), []);
+
+  /* scroll through Lenis when it runs (it is off for reduced motion) */
+  const lenis = useLenis();
+  const scrollToY = useCallback(
+    (top: number, immediate = false) => {
+      if (lenis) lenis.scrollTo(top, { immediate, force: true });
+      else
+        window.scrollTo({
+          top,
+          behavior: immediate || prefersReducedMotion() ? "instant" : "smooth",
+        });
+    },
+    [lenis],
+  );
+
+  /* freeze the page while the menu or the avatar dialog is open */
+  useEffect(() => {
+    if (!lenis) return;
+    if (menuOpen || faceOpen) lenis.stop();
+    else lenis.start();
+  }, [lenis, menuOpen, faceOpen]);
 
   /* html.route-page on every page but home */
   useEffect(() => {
@@ -52,7 +72,7 @@ export function SiteChrome() {
       return;
     }
     if (window.location.hash) return;
-    const r = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    const r = requestAnimationFrame(() => scrollToY(0, true));
     return () => cancelAnimationFrame(r);
   }, [pathname]);
 
@@ -79,11 +99,11 @@ export function SiteChrome() {
       e.preventDefault();
       const head = header.current?.offsetHeight ?? 0;
       const y = id === "#top" ? 0 : target.getBoundingClientRect().top + window.scrollY - head + 1;
-      window.scrollTo({ top: y, behavior: smooth() });
+      scrollToY(y);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [scrollToY]);
 
   /* menu: random left offsets each time it opens, focus handling, Escape + Tab trap */
   useEffect(() => {
@@ -167,7 +187,7 @@ export function SiteChrome() {
     setMenuOpen(false);
     if (pathname === "/") {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: smooth() });
+      scrollToY(0);
     }
   };
 
@@ -226,6 +246,7 @@ export function SiteChrome() {
         aria-modal="true"
         aria-label="Site menu"
         inert={!menuOpen}
+        data-lenis-prevent
         ref={menu}
       >
         <div className="wrap">

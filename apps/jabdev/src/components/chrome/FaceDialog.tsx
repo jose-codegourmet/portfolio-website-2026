@@ -1,18 +1,12 @@
 "use client";
 
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { GREETINGS, nextGreeting } from "@/data/greetings";
 import { prefersReducedMotion } from "@/lib/motion";
 
-const LINES = [
-  "Hey, I'm Jose!",
-  "Hehe, that tickles",
-  "Boop received",
-  "Got a project? Let's talk",
-  "Design first, then code",
-  "Okay okay, I see you",
-  "Still shipping, promise",
-  "One more and I'll wink again",
-];
+const INTRO = "Hey, I'm Jose!";
+/* expressions that have an avatar variant; wink and the default use the base render */
+const VARIANTS = ["laugh", "surprised", "smirk", "playful", "lockedin"] as const;
 
 type Props = { open: boolean; onClose: () => void; trigger: RefObject<HTMLButtonElement | null> };
 
@@ -20,13 +14,14 @@ type Props = { open: boolean; onClose: () => void; trigger: RefObject<HTMLButton
 export function FaceDialog({ open, onClose, trigger }: Props) {
   const [mounted, setMounted] = useState(false);
   const [on, setOn] = useState(false);
-  const [line, setLine] = useState(0);
+  const [greet, setGreet] = useState({ n: 0, i: -1 });
   const orb = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLButtonElement>(null);
   const fx = useRef<HTMLDivElement>(null);
   const bubble = useRef<HTMLParagraphElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const aim = useRef({ mx: 0, my: 0 });
+  const face = greet.i < 0 ? null : GREETINGS[greet.i][1];
   const wasOpen = useRef(false);
 
   const fromAvatar = () => {
@@ -43,7 +38,7 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
   useEffect(() => {
     if (open) {
       wasOpen.current = true;
-      setLine(0);
+      setGreet({ n: 0, i: -1 });
       setMounted(true);
       document.documentElement.classList.add("face-open");
       return;
@@ -126,7 +121,7 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
   }, [open, onClose]);
 
   const boop = (e: React.MouseEvent) => {
-    setLine((l) => (l + 1) % LINES.length);
+    setGreet((g) => nextGreeting(g));
     const b = bubble.current;
     if (b) {
       b.classList.remove("pulse");
@@ -198,11 +193,24 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
             draggable={false}
             id="face-img"
           />
+          {VARIANTS.map((v) => (
+            // biome-ignore lint/performance/noImgElement: expression layers stacked over the avatar
+            <img
+              key={v}
+              className={face === v ? "face-var on" : "face-var"}
+              src={`/face/face-${v}.webp`}
+              width={900}
+              height={900}
+              alt=""
+              draggable={false}
+              loading="lazy"
+            />
+          ))}
         </button>
         <div className="face-fx" id="face-fx" ref={fx} aria-hidden="true" />
       </div>
       <p className="face-bubble" id="face-bubble" role="status" ref={bubble}>
-        {LINES[line]}
+        {greet.i < 0 ? INTRO : GREETINGS[greet.i][0]}
       </p>
       <p className="face-hint">Move around, then click my face</p>
       <button className="pill pill-line face-x" type="button" onClick={onClose} ref={closeBtn}>

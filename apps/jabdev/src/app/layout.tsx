@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 import { InquireSection } from "@/components/chrome/InquireSection";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
 import { BgChar } from "@/components/effects/BgChar";
+import { SmoothScroll } from "@/components/effects/SmoothScroll";
 import { GLYPH_SPRITE } from "@/lib/sprite";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 /* General Sans by Indian Type Foundry (Fontshare, ITF Free Font License), self-hosted */
@@ -42,12 +44,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${text.variable} ${mono.variable}`}
-      data-scroll-behavior="smooth"
-    >
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body>
+        <SmoothScroll />
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, first-party SVG sprite */}
         <div hidden dangerouslySetInnerHTML={{ __html: GLYPH_SPRITE }} />
         <SiteChrome />

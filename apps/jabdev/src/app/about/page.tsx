@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AboutStory } from "@/components/home/AboutStory";
-import { PageHero, PageMain, Pills } from "@/components/pages/PageShell";
+import { PageHero, PageMain } from "@/components/pages/PageShell";
+import { Toolbox } from "@/components/pages/Toolbox";
 import { GlyphText } from "@/components/ui/GlyphText";
 
 export const metadata: Metadata = { title: "About" };
@@ -26,18 +27,6 @@ const CHAPTERS = [
     "Current focus",
     "AI-enabled products, automation, frontend systems, and usable software that survives contact with real users.",
   ],
-];
-const TOOLBOX: [string, string[]][] = [
-  [
-    "Product and frontend",
-    ["React", "Next.js", "TypeScript", "Tailwind CSS", "Design systems", "Testing", "Motion"],
-  ],
-  [
-    "Backend and data",
-    ["Node.js", "NestJS", "PostgreSQL", "Supabase", "Prisma", "GraphQL", "REST"],
-  ],
-  ["Commerce and content", ["Shopify", "Liquid", "Hydrogen", "Contentful", "Sanity", "Strapi"]],
-  ["Platform and delivery", ["Vercel", "AWS", "Docker", "CI/CD", "Analytics"]],
 ];
 const INDUSTRIES = [
   "Fintech",
@@ -89,16 +78,7 @@ export default function AboutPage() {
       <section className="pg-sec">
         <div className="wrap">
           <GlyphText as="h2" className="pg-h2" text="Toolbox" underline />
-          <div className="ab-sk">
-            {TOOLBOX.map(([t, s]) => (
-              <div key={t}>
-                <h3>{t}</h3>
-                <div className="cs-pills">
-                  <Pills items={s} />
-                </div>
-              </div>
-            ))}
-          </div>
+          <Toolbox />
           <GlyphText as="h2" className="pg-h2 ab-ind-h" text="Industries" underline />
           <p className="ab-ind">
             {INDUSTRIES.map((x, i) => (
