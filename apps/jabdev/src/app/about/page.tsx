@@ -3,6 +3,7 @@ import { AboutStory } from "@/components/home/AboutStory";
 import { PageHero, PageMain } from "@/components/pages/PageShell";
 import { Toolbox } from "@/components/pages/Toolbox";
 import { GlyphText } from "@/components/ui/GlyphText";
+import { Pic } from "@/components/ui/Pic";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -52,8 +53,7 @@ export default function AboutPage() {
         <div className="wrap ab-intro">
           <AboutStory />
           <figure className="ab-fig">
-            {/* biome-ignore lint/performance/noImgElement: character art sized by CSS */}
-            <img
+            <Pic
               src="/cap/c5.webp"
               alt="Jose Adrian's character sketching at a desk"
               loading="lazy"

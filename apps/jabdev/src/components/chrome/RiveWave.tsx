@@ -2,7 +2,9 @@
 
 import { Alignment, Fit, Layout, useRive } from "@rive-app/react-canvas";
 import { useEffect, useRef, useState } from "react";
+import { MOBILE_QUERY } from "@/lib/media";
 import { prefersReducedMotion } from "@/lib/motion";
+import { useIsMobile } from "@/lib/useIsMobile";
 
 /* stable across renders: a new Layout each render would re-create the Rive instance */
 const WAVE_LAYOUT = new Layout({ fit: Fit.Contain, alignment: Alignment.BottomCenter });
@@ -13,13 +15,14 @@ export type Expression = (typeof EXPRESSIONS)[number];
 
 const FADE_MS = 180;
 
-/**
- * Jose's waving character, rigged in Rive (bones + traced mesh on the Higgsfield render).
- * The wave loops in the state machine; `expression` crossfades a face overlay that rides the
- * head bone (null = the base face). A static poster shows until the .riv is ready.
- */
-export function RiveWave({ expression }: { expression: Expression | null }) {
-  const [ready, setReady] = useState(false);
+/** Desktop: the Rive rig. Calls onReady once the first frame is drawn. */
+function WaveCanvas({
+  expression,
+  onReady,
+}: {
+  expression: Expression | null;
+  onReady: () => void;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const levels = useRef<Record<string, number>>({});
   const { rive, RiveComponent } = useRive({
@@ -29,7 +32,7 @@ export function RiveWave({ expression }: { expression: Expression | null }) {
     autoplay: true,
     autoBind: true,
     layout: WAVE_LAYOUT,
-    onLoad: () => setReady(true),
+    onLoad: onReady,
   });
 
   /* pause while off screen; stay still for reduced motion */
@@ -74,16 +77,55 @@ export function RiveWave({ expression }: { expression: Expression | null }) {
   }, [rive, expression]);
 
   return (
-    <div className="rig" role="img" aria-label="Jose Adrian's character waving hello" ref={box}>
-      {/* biome-ignore lint/performance/noImgElement: placeholder frame under the Rive canvas */}
-      <img
-        className={ready ? "rig-poster off" : "rig-poster"}
-        src="/rive/jab-wave-poster.webp"
-        width={820}
-        height={1074}
-        alt=""
-      />
+    <div className="rig-canvas" ref={box}>
       <RiveComponent className="rig-canvas" aria-hidden="true" />
+    </div>
+  );
+}
+
+/** Mobile: static stills, one per expression, fetched only when first shown. */
+function WaveStills({ expression }: { expression: Expression | null }) {
+  const [seen, setSeen] = useState<Expression[]>([]);
+  useEffect(() => {
+    if (expression && !seen.includes(expression)) setSeen((s) => [...s, expression]);
+  }, [expression, seen]);
+  return seen.map((e) => (
+    // biome-ignore lint/performance/noImgElement: small static still, CSS-sized
+    <img
+      key={e}
+      className={e === expression ? "rig-still on" : "rig-still"}
+      src={`/rive/wave-${e}.m.webp`}
+      width={560}
+      height={733}
+      alt=""
+    />
+  ));
+}
+
+/**
+ * Jose's waving character. Desktop: rigged in Rive (bones + traced mesh on the Higgsfield
+ * render), `expression` crossfades a face that rides the head bone. Phones: no Rive at all,
+ * just light stills that swap with the expression. A poster shows until either is ready.
+ */
+export function RiveWave({ expression }: { expression: Expression | null }) {
+  const mobile = useIsMobile();
+  const [ready, setReady] = useState(false);
+  return (
+    <div className="rig" role="img" aria-label="Jose Adrian's character waving hello">
+      <picture>
+        <source media={MOBILE_QUERY} srcSet="/rive/wave.m.webp" />
+        <img
+          className={ready ? "rig-poster off" : "rig-poster"}
+          src="/rive/jab-wave-poster.webp"
+          width={820}
+          height={1074}
+          alt=""
+        />
+      </picture>
+      {mobile === false ? (
+        <WaveCanvas expression={expression} onReady={() => setReady(true)} />
+      ) : null}
+      {mobile ? <WaveStills expression={expression} /> : null}
     </div>
   );
 }

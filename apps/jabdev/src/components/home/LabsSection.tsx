@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LABS } from "@/data/site";
 import { Arrow } from "../ui/Glyph";
 import { GlyphText } from "../ui/GlyphText";
+import { Pic } from "../ui/Pic";
 
 export function LabsSection() {
   return (
@@ -24,8 +25,7 @@ export function LabsSection() {
                 rel="noopener"
                 aria-label={`${l.title} live demo`}
               >
-                {/* biome-ignore lint/performance/noImgElement: screenshot sized by CSS */}
-                <img src={l.image} alt={`${l.title} preview`} loading="lazy" decoding="async" />
+                <Pic src={l.image} alt={`${l.title} preview`} loading="lazy" decoding="async" />
                 <span className="lx-badge">
                   <i aria-hidden="true" />
                   Open source

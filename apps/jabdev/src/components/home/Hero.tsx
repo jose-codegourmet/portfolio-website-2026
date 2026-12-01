@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import { useIsMobile } from "@/lib/useIsMobile";
 import { Arrow, Emo } from "../ui/Glyph";
 
 const ROT_WORDS = ["developer", "designer", "builder", "engineer", "visionary"];
@@ -129,7 +130,20 @@ function Ring() {
   );
 }
 
+/** Phones: a light, static Jose + Johnny under the hero copy (no fixed layer, no GSAP). */
+function HeroCast() {
+  return (
+    <div className="hero-cast" aria-hidden="true">
+      {/* biome-ignore lint/performance/noImgElement: small static cutout sized by CSS */}
+      <img className="hc-jose" src="/jab-fall.m.webp" width={560} height={685} alt="" />
+      {/* biome-ignore lint/performance/noImgElement: small static cutout sized by CSS */}
+      <img className="hc-johnny" src="/johnny-fall.m.webp" width={420} height={297} alt="" />
+    </div>
+  );
+}
+
 export function Hero() {
+  const mobile = useIsMobile();
   return (
     <section className="hero" aria-labelledby="hero-h">
       <div className="wrap">
@@ -182,6 +196,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      {mobile ? <HeroCast /> : null}
     </section>
   );
 }

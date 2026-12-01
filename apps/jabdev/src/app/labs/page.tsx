@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, PageMain, Pills } from "@/components/pages/PageShell";
 import { GlyphText } from "@/components/ui/GlyphText";
+import { Pic } from "@/components/ui/Pic";
 import { LABS } from "@/data/site";
 
 export const metadata: Metadata = { title: "Labs" };
@@ -23,8 +24,7 @@ export default function LabsPage() {
                 rel="noopener"
                 aria-label={`${l.title} live demo`}
               >
-                {/* biome-ignore lint/performance/noImgElement: screenshot sized by CSS */}
-                <img src={l.image} alt={`${l.title} preview`} loading="lazy" decoding="async" />
+                <Pic src={l.image} alt={`${l.title} preview`} loading="lazy" decoding="async" />
               </a>
               <div className="lb-txt">
                 <GlyphText as="h2" className="cp-h" text={l.title} />

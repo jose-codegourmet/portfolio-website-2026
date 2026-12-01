@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHero, PageMain, Pills } from "@/components/pages/PageShell";
 import { Arrow } from "@/components/ui/Glyph";
 import { GlyphText } from "@/components/ui/GlyphText";
+import { Pic } from "@/components/ui/Pic";
 import { projectByTitle } from "@/data/projects";
 import { CAPS } from "@/data/site";
 
@@ -20,8 +21,7 @@ export default function CapabilitiesPage() {
           {CAPS.map((c, i) => (
             <article key={c.title} className="cp-row">
               <figure className="cp-img">
-                {/* biome-ignore lint/performance/noImgElement: character art sized by CSS */}
-                <img src={`/cap/c${i}.webp`} alt="" loading="lazy" decoding="async" />
+                <Pic src={`/cap/c${i}.webp`} alt="" loading="lazy" decoding="async" />
               </figure>
               <div className="cp-txt">
                 <span className="cp-n">{c.n}</span>

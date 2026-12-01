@@ -7,6 +7,7 @@ import { CAPS } from "@/data/site";
 import { prefersReducedMotion } from "@/lib/motion";
 import { Arrow, Emo } from "../ui/Glyph";
 import { GlyphText } from "../ui/GlyphText";
+import { Pic } from "../ui/Pic";
 
 /** 2 x 3 tiles on the left half, one detail card across the right half. */
 export function Capabilities() {
@@ -63,8 +64,7 @@ export function Capabilities() {
                 aria-labelledby={`cap-b${i}`}
                 hidden={i !== cur}
               >
-                {/* biome-ignore lint/performance/noImgElement: transparent character art sized by CSS */}
-                <img
+                <Pic
                   className="cap-card-char"
                   src={`/cap/c${i}.webp`}
                   alt={`Jose Adrian's 3D character: ${c.charAlt}`}

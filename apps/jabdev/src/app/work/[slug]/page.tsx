@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageMain, Pills } from "@/components/pages/PageShell";
 import { Arrow } from "@/components/ui/Glyph";
 import { GlyphText } from "@/components/ui/GlyphText";
+import { Pic } from "@/components/ui/Pic";
 import { PROJECTS } from "@/data/projects";
 import { STATUS_LABEL } from "@/data/site";
 
@@ -89,8 +90,7 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
         {p.thumb ? (
           <figure className="cs-hero">
-            {/* biome-ignore lint/performance/noImgElement: full-bleed screenshot sized by CSS */}
-            <img src={p.thumb} alt={`${p.title} screenshot`} decoding="async" />
+            <Pic src={p.thumb} alt={`${p.title} screenshot`} decoding="async" />
           </figure>
         ) : null}
         <div className="wrap">
@@ -111,8 +111,7 @@ export default async function CaseStudyPage({ params }: Params) {
             <div className={`cs-gallery n${Math.min(gal.length, 3)}`}>
               {gal.map((g, k) => (
                 <figure key={g}>
-                  {/* biome-ignore lint/performance/noImgElement: gallery screenshot sized by CSS */}
-                  <img src={g} alt={`${p.title} screen ${k + 2}`} loading="lazy" decoding="async" />
+                  <Pic src={g} alt={`${p.title} screen ${k + 2}`} loading="lazy" decoding="async" />
                 </figure>
               ))}
             </div>
@@ -126,8 +125,7 @@ export default async function CaseStudyPage({ params }: Params) {
             </span>
             <span className="cs-next-d">{next.desc}</span>
             {next.thumb ? (
-              // biome-ignore lint/performance/noImgElement: decorative preview sized by CSS
-              <img className="cs-next-img" src={next.thumb} alt="" loading="lazy" />
+              <Pic className="cs-next-img" src={next.thumb} alt="" loading="lazy" />
             ) : null}
           </span>
         </Link>

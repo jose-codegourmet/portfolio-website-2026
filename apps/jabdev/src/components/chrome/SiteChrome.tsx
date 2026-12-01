@@ -279,6 +279,20 @@ export function SiteChrome() {
             <MenuFace open={menuOpen} />
           </nav>
           <div className="menu-meta">
+            {/* mobile only: compact contact card (the big face is desktop-only) */}
+            <div className="mm-card">
+              <span className="mm-face" aria-hidden="true">
+                {/* biome-ignore lint/performance/noImgElement: tiny lazy avatar, hidden on desktop */}
+                <img src="/menu-face.m.webp" width={640} height={640} alt="" loading="lazy" />
+              </span>
+              <span className="mm-who">
+                <span className="mm-status">
+                  <i className="mm-dot" aria-hidden="true" />
+                  Available for the right team
+                </span>
+                <span className="mm-where">Cebu, Philippines · GMT+8</span>
+              </span>
+            </div>
             <a className="mm-mail" id="menu-mail" href={`mailto:${EMAIL}`}>
               {EMAIL}
             </a>

@@ -2,6 +2,7 @@
 
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
+import { MOBILE_QUERY } from "@/lib/media";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /* flat-camera loops of Jose and Johnny (Higgsfield stills animated with Seedance) */
@@ -21,9 +22,12 @@ export function Loader() {
   const [progress, setProgress] = useState(0.08);
   const lenis = useLenis();
   const reduced = useRef(false);
+  const suffix = useRef("");
 
   useEffect(() => {
     reduced.current = prefersReducedMotion();
+    /* phones get a 960px clip (~150-240KB) and a ~10KB still */
+    suffix.current = window.matchMedia(MOBILE_QUERY).matches ? ".m" : "";
     setScene(SCENES[Math.floor(Math.random() * SCENES.length)]);
     document.documentElement.classList.add("is-loading");
     const start = performance.now();
@@ -76,12 +80,16 @@ export function Loader() {
       {scene ? (
         reduced.current ? (
           // biome-ignore lint/performance/noImgElement: full-screen still for reduced motion
-          <img className="loader-media" src={`/loader/scene-${scene}.webp`} alt="" />
+          <img
+            className="loader-media"
+            src={`/loader/scene-${scene}${suffix.current}.webp`}
+            alt=""
+          />
         ) : (
           <video
             className="loader-media"
-            src={`/loader/scene-${scene}.mp4`}
-            poster={`/loader/scene-${scene}.webp`}
+            src={`/loader/scene-${scene}${suffix.current}.mp4`}
+            poster={`/loader/scene-${scene}${suffix.current}.webp`}
             autoPlay
             muted
             loop

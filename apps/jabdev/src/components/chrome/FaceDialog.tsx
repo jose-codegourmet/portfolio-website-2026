@@ -3,6 +3,7 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { GREETINGS, nextGreeting } from "@/data/greetings";
 import { prefersReducedMotion } from "@/lib/motion";
+import { Pic } from "../ui/Pic";
 
 const INTRO = "Hey, I'm Jose!";
 /* expressions that have an avatar variant; wink and the default use the base render */
@@ -184,8 +185,7 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
           ref={stage}
           onClick={boop}
         >
-          {/* biome-ignore lint/performance/noImgElement: transparent avatar art sized by CSS */}
-          <img
+          <Pic
             src="/face.webp"
             width={900}
             height={900}
@@ -194,8 +194,7 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
             id="face-img"
           />
           {VARIANTS.map((v) => (
-            // biome-ignore lint/performance/noImgElement: expression layers stacked over the avatar
-            <img
+            <Pic
               key={v}
               className={face === v ? "face-var on" : "face-var"}
               src={`/face/face-${v}.webp`}

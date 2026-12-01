@@ -84,7 +84,8 @@ export function VoxelField({ layout }: { layout?: VoxPlacement[] }) {
       lastH = H;
       field.replaceChildren();
       items = [];
-      if (W < 300) return;
+      /* phones: no voxel layer (desktop placements would sit on text, and it saves the downloads) */
+      if (W < 300 || window.matchMedia("(max-width: 760px)").matches) return;
       let bag: string[] = [];
       const spawn = (n: number, d: Depth, x: number, y: number, s: number, top: number) => {
         if (!bag.length) bag = ALL.slice().sort(() => Math.random() - 0.5);

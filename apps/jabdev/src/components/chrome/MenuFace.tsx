@@ -114,7 +114,7 @@ function RiveFace({ open }: { open: boolean }) {
   );
 }
 
-/** Edge-to-edge face in the menu: interactive Rive rig on desktop, a still on touch/small screens. */
+/** Edge-to-edge face in the menu: interactive Rive rig on desktop. Phones show a small avatar in the menu's contact card instead. */
 export function MenuFace({ open }: { open: boolean }) {
   const [desktop, setDesktop] = useState(false);
   useEffect(() => {
@@ -127,12 +127,7 @@ export function MenuFace({ open }: { open: boolean }) {
 
   return (
     <figure className="menu-face" aria-hidden="true">
-      {desktop ? (
-        <RiveFace open={open} />
-      ) : (
-        // biome-ignore lint/performance/noImgElement: static fallback art sized by CSS
-        <img src="/menu-face.webp" width={1000} height={1000} alt="" decoding="async" />
-      )}
+      {desktop ? <RiveFace open={open} /> : null}
     </figure>
   );
 }

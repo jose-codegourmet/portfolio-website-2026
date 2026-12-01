@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import { useIsMobile } from "@/lib/useIsMobile";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -14,6 +15,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  */
 export function BgChar() {
   const root = useRef<HTMLDivElement>(null);
+  /* desktop only: phones get a static cast inside the hero instead (see Hero) */
+  const mobile = useIsMobile();
 
   useGSAP(
     () => {
@@ -57,8 +60,10 @@ export function BgChar() {
       window.addEventListener("pointermove", onMove, { passive: true });
       return () => window.removeEventListener("pointermove", onMove);
     },
-    { scope: root },
+    { scope: root, dependencies: [mobile] },
   );
+
+  if (mobile !== false) return null;
 
   return (
     <div className="bg-char" aria-hidden="true" ref={root}>

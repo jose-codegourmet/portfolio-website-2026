@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { Chars } from "./Chars";
 import { Arrow } from "./Glyph";
+import { Pic } from "./Pic";
 
 /** Hover overlay: title revealed char by char, year, summary, category pill. */
 export function ProjectOverlay({ p }: { p: Project }) {
@@ -30,8 +31,7 @@ export function ProjectCard({ p }: { p: Project }) {
     >
       <div className="media">
         {p.thumb ? (
-          // biome-ignore lint/performance/noImgElement: sized by the card's CSS aspect ratio
-          <img src={p.thumb} alt="" loading="lazy" decoding="async" draggable={false} />
+          <Pic src={p.thumb} alt="" loading="lazy" decoding="async" draggable={false} />
         ) : null}
         <span className="go" aria-hidden="true">
           <Arrow />
@@ -62,10 +62,7 @@ export function ProjectGridCard({
       aria-label={`${p.title}, ${p.desc}, ${p.year}`}
     >
       <span className="pg-card-media">
-        {p.thumb ? (
-          // biome-ignore lint/performance/noImgElement: sized by the card's CSS aspect ratio
-          <img src={p.thumb} alt="" loading="lazy" decoding="async" />
-        ) : null}
+        {p.thumb ? <Pic src={p.thumb} alt="" loading="lazy" decoding="async" /> : null}
         <span className="go" aria-hidden="true">
           <Arrow />
         </span>
