@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { PageHero, PageMain, Pills } from "@/components/pages/PageShell";
+import { PageHero, PageMain } from "@/components/pages/PageShell";
 import { GlyphText } from "@/components/ui/GlyphText";
 import { Pic } from "@/components/ui/Pic";
+import { TechStack } from "@/components/ui/TechStack";
 import { LABS } from "@/data/site";
 
 export const metadata: Metadata = { title: "Labs" };
@@ -29,9 +30,7 @@ export default function LabsPage() {
               <div className="lb-txt">
                 <GlyphText as="h2" className="cp-h" text={l.title} />
                 <p className="cp-d">{l.desc}</p>
-                <div className="cs-pills">
-                  <Pills items={l.stack} />
-                </div>
+                <TechStack items={l.stack} />
                 <div className="lb-acts">
                   <a
                     className="pill pill-lg pill-signal"

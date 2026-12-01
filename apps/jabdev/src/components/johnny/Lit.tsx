@@ -51,29 +51,47 @@ export function Lit({
   const step = (to - from) / Math.max(1, toks.length);
   const span = Math.max(step * 2.2, 0.04);
   const nodes: ReactNode[] = [];
+  /* a word keeps the period and glyph after it on its own line */
+  let group: ReactNode[] = [];
+  let groupId = "";
+  const flush = () => {
+    if (group.length === 1) nodes.push(group[0]);
+    else if (group.length > 1)
+      nodes.push(
+        <span key={`g${groupId}`} className="jn-nw">
+          {group}
+        </span>,
+      );
+    group = [];
+  };
   toks.forEach((t, i) => {
     const a = from + i * step;
     const style = cv({ "--a": a.toFixed(3), "--b": (a + span).toFixed(3) });
-    if (i > 0 && t.kind !== "sig") nodes.push(" ");
-    if (t.kind === "word")
-      nodes.push(
+    if (t.kind === "word") {
+      flush();
+      if (i > 0) nodes.push(" ");
+      groupId = t.id;
+      group.push(
         <span key={t.id} className={t.hl ? "jn-lw jn-hl" : "jn-lw"} style={style}>
           {t.text}
         </span>,
       );
-    else if (t.kind === "sig")
-      nodes.push(
+    } else if (t.kind === "sig")
+      group.push(
         <span key={t.id} className="jn-lw sig" style={style}>
           .
         </span>,
       );
-    else
-      nodes.push(
+    else {
+      group.push(" ");
+      group.push(
         <span key={t.id} className="jn-lw emo emo-g" style={style} aria-hidden="true">
           <Glyph name={t.name} />
         </span>,
       );
+    }
   });
+  flush();
   return (
     <Tag className={className} style={exit ? cv({ "--c": exit[0], "--d": exit[1] }) : undefined}>
       {nodes}

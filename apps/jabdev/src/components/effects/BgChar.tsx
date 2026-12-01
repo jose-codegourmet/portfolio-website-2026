@@ -3,9 +3,9 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import { navigate } from "@/lib/nav";
 import { useIsMobile } from "@/lib/useIsMobile";
 import { Arrow } from "../ui/Glyph";
 
@@ -65,7 +65,6 @@ export function BgChar() {
   const root = useRef<HTMLDivElement>(null);
   /* desktop only: phones get a static cast inside the hero instead (see Hero) */
   const mobile = useIsMobile();
-  const router = useRouter();
   const joseImg = useRef<HTMLImageElement>(null);
   const dogImg = useRef<HTMLImageElement>(null);
   const tip = useRef<HTMLDivElement>(null);
@@ -109,14 +108,14 @@ export function BgChar() {
             ? "jose"
             : null;
       set(who);
-      if (who) t.style.translate = `${e.clientX + 18}px ${e.clientY + 20}px`;
+      if (who) t.style.translate = `${e.clientX + 14}px ${e.clientY - 12}px`;
     };
     const onClick = (e: MouseEvent) => {
       if (!cur || e.button !== 0 || e.defaultPrevented) return;
       if ((e.target as Element | null)?.closest?.(INTERACTIVE)) return;
       const href = CAST[cur].href;
       set(null);
-      router.push(href);
+      navigate(href);
     };
     const hide = () => set(null);
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -131,7 +130,7 @@ export function BgChar() {
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointerleave", hide);
     };
-  }, [mobile, router]);
+  }, [mobile]);
 
   useGSAP(
     () => {
@@ -212,9 +211,11 @@ export function BgChar() {
           </div>
         </div>
       </div>
-      <div className="cast-tip" ref={tip} aria-hidden="true">
+      <div className="cast-tip cast-bubble" ref={tip} aria-hidden="true">
         <span ref={tipLabel}>About Jab</span>
-        <Arrow />
+        <i className="cast-go">
+          <Arrow />
+        </i>
       </div>
     </>
   );

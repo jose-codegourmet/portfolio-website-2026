@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { matchesTab, PROJECTS, type Project } from "@/data/projects";
 import { TABS, type Tab } from "@/data/site";
 import { scramble } from "@/lib/motion";
+import { navigate } from "@/lib/nav";
 import { VIEW } from "../motion/Reveal";
 import { Arrow } from "../ui/Glyph";
 
@@ -153,7 +154,7 @@ export function WorkList() {
               type="button"
               className="case-open"
               data-slug={p.slug}
-              onClick={() => router.push(`/work/${p.slug}`)}
+              onClick={() => navigate(`/work/${p.slug}`)}
               onMouseEnter={() => router.prefetch(`/work/${p.slug}`)}
             >
               <span className="t">{p.title}</span>

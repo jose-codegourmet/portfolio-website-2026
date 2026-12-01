@@ -1,13 +1,44 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import Link from "next/link";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import { FaceDialog, type Persona } from "../chrome/FaceDialog";
 import { Arrow, Glyph } from "../ui/Glyph";
 import { Pic } from "../ui/Pic";
+import { ArcHello } from "./ArcHello";
 import { cv, Lit, Rise } from "./Lit";
+import { Signature } from "./Signature";
 
 const IMG = "/johnny";
+
+/** Johnny in the big lime circle. He only speaks dog, and each bark gets its own face. */
+const JOHNNY: Persona = {
+  name: "Johnny",
+  src: `${IMG}/face/base.webp`,
+  width: 900,
+  height: 900,
+  alt: "Johnny as a Pixar-style dachshund with little angel wings, smiling",
+  intro: "Arf arf!",
+  lines: [
+    ["Arf arf!?", "wow"],
+    ["Bark bark!!", "bark"],
+    ["Arf??", "tilt"],
+    ["Bark bark??", "tilt"],
+    ["Arf arf arf!!", "bark"],
+    ["Bark!?", "wow"],
+    ["Arf!!", "tongue"],
+    ["Bark bark bark!?", "wow"],
+    ["Arf arf??", "tilt"],
+    ["Bark!!", "bark"],
+    ["Arf arf!", "tongue"],
+  ],
+  variants: ["bark", "tilt", "wow", "tongue"],
+  variantSrc: (v) => `${IMG}/face/${v}.webp`,
+  hint: "Move around, then boop me",
+  className: "face-johnny",
+};
 
 /** A drifting voxel that pops in (and out) at its beat. Near = big and sharp, far = small and soft. */
 function Vox({
@@ -75,6 +106,40 @@ function Photo({ src, alt, style }: { src: string; alt: string; style?: CSSPrope
 export function JohnnyStory() {
   const root = useRef<HTMLElement>(null);
   const [live, setLive] = useState(false);
+  const [faceOpen, setFaceOpen] = useState(false);
+  const closeFace = useCallback(() => setFaceOpen(false), []);
+  const avatar = useRef<HTMLButtonElement>(null);
+  /* the circle grows out of whichever Johnny was clicked (header avatar or the hero) */
+  const origin = useRef<HTMLButtonElement | null>(null);
+  const openFace = (e: React.MouseEvent<HTMLButtonElement>) => {
+    origin.current = e.currentTarget;
+    setFaceOpen(true);
+  };
+  const lenis = useLenis();
+
+  /* the hero badge jumps to the first chapter of the story */
+  const toStory = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const next = e.currentTarget.closest("section")?.nextElementSibling as HTMLElement | null;
+    if (!next) return;
+    const y = next.getBoundingClientRect().top + window.scrollY;
+    if (lenis) lenis.scrollTo(y, { immediate: prefersReducedMotion() });
+    else window.scrollTo({ top: y, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+
+  /* the wordmark only lives on /johnny, so it takes you back to the start of the story */
+  const toTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(0, { immediate: prefersReducedMotion() });
+    else window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+
+  /* freeze the story while Johnny's circle is open */
+  useEffect(() => {
+    if (!lenis) return;
+    if (faceOpen) lenis.stop();
+    else lenis.start();
+  }, [lenis, faceOpen]);
 
   /* this route swaps the site header and contact footer for Johnny's own */
   useEffect(() => {
@@ -91,6 +156,12 @@ export function JohnnyStory() {
     const el = root.current;
     if (!live || !el) return;
     const secs = [...el.querySelectorAll<HTMLElement>("[data-pin]")];
+    const scrubs = [...el.querySelectorAll<HTMLVideoElement>("video[data-scrub]")].map((v) => ({
+      v,
+      sec: v.closest<HTMLElement>("[data-pin]"),
+      from: Number(v.dataset.from ?? 0),
+      to: Number(v.dataset.to ?? 1),
+    }));
     let raf = 0;
     const tick = () => {
       raf = 0;
@@ -101,6 +172,13 @@ export function JohnnyStory() {
         const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
         s.style.setProperty("--p", p.toFixed(4));
       }
+      for (const { v, sec, from, to } of scrubs) {
+        if (!sec || !v.duration) continue;
+        const p = Number(sec.style.getPropertyValue("--p") || 0);
+        const k = Math.min(1, Math.max(0, (p - from) / (to - from)));
+        const t = k * (v.duration - 0.05);
+        if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t;
+      }
       const max = document.documentElement.scrollHeight - vh;
       el.style.setProperty("--gp", (max > 0 ? window.scrollY / max : 0).toFixed(4));
     };
@@ -109,11 +187,29 @@ export function JohnnyStory() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    for (const { v } of scrubs) v.addEventListener("loadedmetadata", onScroll);
+    const near = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const v = scrubs.find((x) => x.sec === e.target)?.v;
+          if (v && v.preload !== "auto") {
+            v.preload = "auto";
+            v.load();
+          }
+          near.unobserve(e.target);
+        }
+      },
+      { rootMargin: "150% 0px" },
+    );
+    for (const { sec } of scrubs) if (sec) near.observe(sec);
     tick();
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      for (const { v } of scrubs) v.removeEventListener("loadedmetadata", onScroll);
+      near.disconnect();
     };
   }, [live]);
 
@@ -125,13 +221,22 @@ export function JohnnyStory() {
 
       <header className="jn-top">
         <div className="jn-bar">
-          <Link className="jn-mark" href="/" aria-label="Johnny, back to jab.dev">
-            <span className="jn-mark-av">
+          <div className="jn-mark">
+            <button
+              className="jn-mark-av"
+              type="button"
+              aria-haspopup="dialog"
+              aria-label="Open Johnny's avatar"
+              ref={avatar}
+              onClick={openFace}
+            >
               {/* biome-ignore lint/performance/noImgElement: tiny avatar sized by CSS */}
               <img src={`${IMG}/angel.m.webp`} alt="" width={560} height={403} />
-            </span>
-            <span>johnny</span>
-          </Link>
+            </button>
+            <Link href="/johnny" aria-label="Johnny, back to the top" onClick={toTop}>
+              johnny
+            </Link>
+          </div>
           <Link className="pill pill-signal" href="/">
             Back home <Arrow />
           </Link>
@@ -139,33 +244,83 @@ export function JohnnyStory() {
       </header>
 
       {/* hello */}
-      <section className="jn-ch x" data-pin style={cv({ "--len": 2 })}>
+      <section className="jn-ch jn-lime jn-hello x" data-pin style={cv({ "--len": 2 })}>
         <div className="jn-stage">
-          <Vox n="sparkle" at={[-1, 0]} w={90} r={-12} far style={{ left: "9%", top: "16%" }} />
           <Vox
-            n="heart"
-            at={[0.7, 0.82]}
-            w={140}
-            r={10}
+            n="bone"
+            at={[-1, 0]}
+            out={[0.6, 0.8]}
+            w={120}
+            r={-12}
             slow
-            style={{ right: "8%", bottom: "10%" }}
+            style={{ left: "5%", bottom: "8%" }}
           />
-          <div className="wrap jn-center jn-col">
-            <Lit
-              as="h1"
-              className="disp jn-mega"
-              from={-0.6}
-              to={-0.05}
-              parts={["Hi, my name is", { hl: "Johnny" }, { sig: true }, { glyph: "clover" }]}
-            />
+          <Vox
+            n="sparkle"
+            at={[-1, 0]}
+            out={[0.5, 0.7]}
+            w={84}
+            r={10}
+            style={{ right: "7%", top: "44%" }}
+          />
+          <div className="wrap jn-hi">
+            <h1
+              className="jn-hi-title jn-f"
+              style={cv({ "--a": -1, "--b": 0, "--c": 0.24, "--d": 0.44 })}
+            >
+              <span className="sr">Hi, my name is Johnny.</span>
+              <ArcHello />
+              <Signature className="jn-hi-sig" />
+            </h1>
+            <div className="jn-hi-film">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={`${IMG}/catch-poster.webp`}
+                aria-label="My human throws the ball, I catch it mid-air and bring it back"
+              >
+                <source
+                  src={`${IMG}/video/catch.m.mp4`}
+                  type="video/mp4"
+                  media="(max-width: 759px)"
+                />
+                <source src={`${IMG}/video/catch.mp4`} type="video/mp4" />
+              </video>
+            </div>
             <Lit
               as="p"
-              className="jn-say"
-              from={0.4}
-              to={0.8}
+              className="jn-say jn-hi-say"
+              from={-0.5}
+              to={-0.2}
+              exit={[0.22, 0.42]}
               parts={["My human didn't know a thing about dogs. So I'm telling this one."]}
             />
           </div>
+          <button
+            className="ring jn-hi-ring"
+            type="button"
+            onClick={toStory}
+            aria-label="Scroll down to my story"
+          >
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <path id="jn-hi-ring-path" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" />
+              </defs>
+              <g className="jn-ring-rot">
+                <text>
+                  <textPath href="#jn-hi-ring-path" textLength="250" lengthAdjust="spacing">
+                    Scroll down ✳ Scroll down ✳{" "}
+                  </textPath>
+                </text>
+              </g>
+            </svg>
+            <span className="core">
+              <Arrow />
+            </span>
+          </button>
         </div>
       </section>
 
@@ -343,16 +498,16 @@ export function JohnnyStory() {
       </section>
 
       {/* a son */}
-      <section className="jn-ch x" data-pin style={cv({ "--len": 3 })}>
+      <section className="jn-ch x" data-pin style={cv({ "--len": 4.8 })}>
         <div className="jn-stage">
-          <div className="jn-bgl jn-breathe jn-f" style={cv({ "--a": 0.5, "--b": 0.62 })}>
+          <div className="jn-bgl jn-breathe jn-f" style={cv({ "--a": 0.31, "--b": 0.384 })}>
             <Photo src="johnny-chest" alt="Me asleep on my human's chest" />
             <div className="jn-fill jn-shade-soft" />
           </div>
           <Vox
             n="heart"
-            at={[0.4, 0.5]}
-            out={[0.6, 0.68]}
+            at={[0.248, 0.31]}
+            out={[0.372, 0.422]}
             w={150}
             r={12}
             slow
@@ -360,38 +515,56 @@ export function JohnnyStory() {
           />
           <div className="wrap jn-center jn-stack jn-above">
             <h2 className="disp jn-xl">
-              <Rise a={0} b={0.08} c={0.3} d={0.37}>
+              <Rise a={0} b={0.05} c={0.186} d={0.229}>
                 People said
               </Rise>
-              <Rise a={0.04} b={0.12} c={0.31} d={0.38}>
-                <span className="jn-strike">
+              <Rise a={0.025} b={0.074} c={0.192} d={0.236}>
+                <span className="jn-strike" style={cv({ "--a": 0.099, "--b": 0.161 })}>
                   &ldquo;it&apos;s just a dog.&rdquo;
-                  <span className="jn-sx" style={cv({ "--a": 0.16, "--b": 0.26 })} />
+                  <span className="jn-sx" style={cv({ "--a": 0.099, "--b": 0.161 })} />
                 </span>
               </Rise>
             </h2>
             <h2 className="disp jn-mega">
-              <Rise a={0.36} b={0.46} c={0.62} d={0.7}>
+              <Rise a={0.223} b={0.285} c={0.384} d={0.435}>
                 I was
               </Rise>
-              <Rise a={0.4} b={0.5} c={0.63} d={0.71}>
+              <Rise a={0.248} b={0.31} c={0.391} d={0.44}>
                 <span className="jn-hl">a son</span>
                 <span className="sig">.</span>
               </Rise>
             </h2>
-            <div className="jn-col jn-mid">
+            <div className="jn-col jn-mid jn-candle">
               <h2 className="disp jn-xl">
-                <Rise a={0.72} b={0.82}>
+                <Rise a={0.446} b={0.508} c={0.64} d={0.72}>
                   One year<span className="sig">.</span>
                 </Rise>
-                <Rise a={0.78} b={0.88}>
+                <Rise a={0.484} b={0.546} c={0.645} d={0.725}>
                   One candle<span className="sig">.</span>
                 </Rise>
               </h2>
-              <div className="jn-tile jn-f jn-cake" style={cv({ "--a": 0.86, "--b": 0.96 })}>
-                <Photo src="johnny-cake1" alt="My first-year cake with a number 1 candle" />
-              </div>
             </div>
+          </div>
+          <div
+            className="jn-screen-dim"
+            style={cv({ "--c": 0.62, "--d": 0.9 })}
+            aria-hidden="true"
+          />
+          <div
+            className="jn-screen"
+            style={cv({ "--a": 0.53, "--b": 0.6, "--c": 0.62, "--d": 0.94 })}
+          >
+            <video
+              src={`${IMG}/video/cake1.mp4`}
+              poster={`${IMG}/johnny-cake1.webp`}
+              data-scrub
+              data-from="0.6"
+              data-to="1"
+              muted
+              playsInline
+              preload="none"
+              aria-label="My first birthday: the JOHNNY cake and its number 1 candle"
+            />
           </div>
         </div>
       </section>
@@ -804,6 +977,7 @@ export function JohnnyStory() {
           </div>
         </div>
       </section>
+      <FaceDialog open={faceOpen} onClose={closeFace} trigger={origin} who={JOHNNY} />
     </main>
   );
 }

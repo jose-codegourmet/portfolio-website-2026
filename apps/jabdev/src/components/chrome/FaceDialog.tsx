@@ -1,18 +1,57 @@
 "use client";
 
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { GREETINGS, nextGreeting } from "@/data/greetings";
+import { GREETINGS } from "@/data/greetings";
 import { prefersReducedMotion } from "@/lib/motion";
 import { Pic } from "../ui/Pic";
 
-const INTRO = "Hey, I'm Jose!";
-/* expressions that have an avatar variant; wink and the default use the base render */
-const VARIANTS = ["laugh", "surprised", "smirk", "playful", "lockedin"] as const;
+/** Who lives in the circle: their render, what they say first, and what they say when booped. */
+export type Persona = {
+  name: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  intro: string;
+  /** bubble lines and the face variant each one gets (null = the base render) */
+  lines: readonly (readonly [string, string | null])[];
+  /** faces that have their own render */
+  variants?: readonly string[];
+  /** where a face's render lives */
+  variantSrc?: (v: string) => string;
+  hint: string;
+  className?: string;
+};
 
-type Props = { open: boolean; onClose: () => void; trigger: RefObject<HTMLButtonElement | null> };
+export const JOSE: Persona = {
+  name: "Jose",
+  src: "/face.webp",
+  width: 900,
+  height: 900,
+  alt: "Jose Adrian's 3D avatar, winking",
+  intro: "Hey, I'm Jose!",
+  lines: GREETINGS,
+  /* expressions that have an avatar variant; wink and the default use the base render */
+  variants: ["laugh", "surprised", "smirk", "playful", "lockedin"],
+  hint: "Move around, then click my face",
+};
+
+/** A random line, never the same one twice in a row. */
+const nextLine = (cur: { n: number; i: number }, len: number) => {
+  let i = cur.i;
+  while (i === cur.i && len > 1) i = Math.floor(Math.random() * len);
+  return { n: cur.n + 1, i };
+};
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  trigger: RefObject<HTMLButtonElement | null>;
+  who?: Persona;
+};
 
 /** Big lime circle that grows out of the header avatar; the face tilts toward the cursor. */
-export function FaceDialog({ open, onClose, trigger }: Props) {
+export function FaceDialog({ open, onClose, trigger, who = JOSE }: Props) {
   const [mounted, setMounted] = useState(false);
   const [on, setOn] = useState(false);
   const [greet, setGreet] = useState({ n: 0, i: -1 });
@@ -22,8 +61,10 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
   const bubble = useRef<HTMLParagraphElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const aim = useRef({ mx: 0, my: 0 });
-  const face = greet.i < 0 ? null : GREETINGS[greet.i][1];
+  const face = greet.i < 0 ? null : who.lines[greet.i][1];
   const wasOpen = useRef(false);
+  /* ids stay unique when two dialogs share a page (Jose's from the header, Johnny's on /johnny) */
+  const pre = who === JOSE ? "face" : `${who.name.toLowerCase()}-face`;
 
   const fromAvatar = () => {
     const a = trigger.current?.getBoundingClientRect();
@@ -122,7 +163,7 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
   }, [open, onClose]);
 
   const boop = (e: React.MouseEvent) => {
-    setGreet((g) => nextGreeting(g));
+    setGreet((g) => nextLine(g, who.lines.length));
     const b = bubble.current;
     if (b) {
       b.classList.remove("pulse");
@@ -156,11 +197,11 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
 
   return (
     <div
-      className={on ? "face-dlg on" : "face-dlg"}
-      id="face-dlg"
+      className={["face-dlg", on && "on", who.className].filter(Boolean).join(" ")}
+      id={`${pre}-dlg`}
       role="dialog"
       aria-modal="true"
-      aria-label="Jose's avatar"
+      aria-label={`${who.name}'s avatar`}
       hidden={!mounted}
       onPointerMove={(e) => {
         const o = orb.current?.getBoundingClientRect();
@@ -175,29 +216,29 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
       }}
     >
       <div className="face-bg" onClick={onClose} aria-hidden="true" />
-      <div className="face-orb" id="face-orb" ref={orb}>
+      <div className="face-orb" id={`${pre}-orb`} ref={orb}>
         <div className="face-glow" aria-hidden="true" />
         <button
           className="face-stage"
           type="button"
-          id="face-stage"
+          id={`${pre}-stage`}
           aria-label="Boop the face"
           ref={stage}
           onClick={boop}
         >
           <Pic
-            src="/face.webp"
-            width={900}
-            height={900}
-            alt="Jose Adrian's 3D avatar, winking"
+            src={who.src}
+            width={who.width}
+            height={who.height}
+            alt={who.alt}
             draggable={false}
-            id="face-img"
+            id={`${pre}-img`}
           />
-          {VARIANTS.map((v) => (
+          {who.variants?.map((v) => (
             <Pic
               key={v}
               className={face === v ? "face-var on" : "face-var"}
-              src={`/face/face-${v}.webp`}
+              src={who.variantSrc ? who.variantSrc(v) : `/face/face-${v}.webp`}
               width={900}
               height={900}
               alt=""
@@ -206,12 +247,12 @@ export function FaceDialog({ open, onClose, trigger }: Props) {
             />
           ))}
         </button>
-        <div className="face-fx" id="face-fx" ref={fx} aria-hidden="true" />
+        <div className="face-fx" id={`${pre}-fx`} ref={fx} aria-hidden="true" />
       </div>
-      <p className="face-bubble" id="face-bubble" role="status" ref={bubble}>
-        {greet.i < 0 ? INTRO : GREETINGS[greet.i][0]}
+      <p className="face-bubble" id={`${pre}-bubble`} role="status" ref={bubble}>
+        {greet.i < 0 ? who.intro : who.lines[greet.i][0]}
       </p>
-      <p className="face-hint">Move around, then click my face</p>
+      <p className="face-hint">{who.hint}</p>
       <button className="pill pill-line face-x" type="button" onClick={onClose} ref={closeBtn}>
         Close &#x2715;
       </button>

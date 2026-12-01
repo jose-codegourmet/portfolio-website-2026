@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useIsMobile } from "@/lib/useIsMobile";
@@ -133,11 +134,49 @@ function Ring() {
 /** Phones: a light, static Jose + Johnny under the hero copy (no fixed layer, no GSAP). */
 function HeroCast() {
   return (
-    <div className="hero-cast" aria-hidden="true">
+    <div className="hero-cast">
       {/* biome-ignore lint/performance/noImgElement: small static cutout sized by CSS */}
-      <img className="hc-jose" src="/jab-fall.m.webp" width={560} height={685} alt="" />
+      <img
+        className="hc-jose"
+        src="/jab-fall.m.webp"
+        width={560}
+        height={685}
+        alt=""
+        aria-hidden="true"
+      />
       {/* biome-ignore lint/performance/noImgElement: small static cutout sized by CSS */}
-      <img className="hc-johnny" src="/johnny-fall.m.webp" width={420} height={297} alt="" />
+      <img
+        className="hc-johnny"
+        src="/johnny-fall.m.webp"
+        width={420}
+        height={297}
+        alt=""
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
+/** Phones have no hover, so the cast's speech bubbles are always out (above the copy, tappable). */
+function HeroCastTips() {
+  return (
+    <div className="hero-cast-tips">
+      <Link className="cast-bubble hc-tip hc-tip-jose" href="/about">
+        About Jab
+        <i className="cast-go" aria-hidden="true">
+          <Arrow />
+        </i>
+      </Link>
+      <Link
+        className="cast-bubble hc-tip hc-tip-johnny"
+        href="/johnny"
+        aria-label="Arf arf: Johnny's story"
+      >
+        Arf arf
+        <i className="cast-go" aria-hidden="true">
+          <Arrow />
+        </i>
+      </Link>
     </div>
   );
 }
@@ -197,6 +236,7 @@ export function Hero() {
         </div>
       </div>
       {mobile ? <HeroCast /> : null}
+      {mobile ? <HeroCastTips /> : null}
     </section>
   );
 }

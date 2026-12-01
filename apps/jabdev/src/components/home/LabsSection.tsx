@@ -4,6 +4,7 @@ import { Parallax, Reveal, Stagger, StaggerItem } from "../motion/Reveal";
 import { Arrow } from "../ui/Glyph";
 import { GlyphText } from "../ui/GlyphText";
 import { Pic } from "../ui/Pic";
+import { TechStack } from "../ui/TechStack";
 
 export function LabsSection() {
   return (
@@ -41,13 +42,7 @@ export function LabsSection() {
                 <span className="lx-n">0{i + 1}</span>
                 <h3 className="lx-t">{l.title}</h3>
                 <p className="lx-d">{l.desc}</p>
-                <div className="cs-pills">
-                  {l.stack.map((s) => (
-                    <span key={s} className="pill pill-line">
-                      {s}
-                    </span>
-                  ))}
-                </div>
+                <TechStack items={l.stack} />
                 <div className="lx-acts">
                   <a className="pill pill-signal" href={l.live} target="_blank" rel="noopener">
                     Live demo ↗
