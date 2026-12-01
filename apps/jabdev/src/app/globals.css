@@ -1780,3 +1780,10 @@ main.jn > section.jn-lime, .jn-lime { background: var(--signal); color: var(--on
   .jn-cols { row-gap: 20px; }
   .jn-col { gap: 18px; }
 }
+
+/* Hero cast hover: a lime tooltip follows the cursor over Jose ("About Jab") or Johnny ("Arf arf") */
+html.cast-hover .hero, html.cast-hover .hero * { cursor: pointer; }
+html.cast-hover .hero :is(a, button, input, textarea, select, label) { cursor: revert; }
+.cast-tip { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--signal); color: var(--on-signal); font: 600 1rem/1 var(--text); letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 10px 30px color-mix(in srgb, #000 30%, transparent); opacity: 0; scale: .85; transform-origin: 0 0; transition: opacity .2s var(--ease), scale .35s var(--ease); }
+.cast-tip.on { opacity: 1; scale: 1; }
+.cast-tip .arr { width: 14px; height: 14px; }
