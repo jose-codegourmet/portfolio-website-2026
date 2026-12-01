@@ -1437,3 +1437,16 @@ html.scrolled:not(.menu-open) .mark-av { transform: scale(.86); }
   .menu-face { display: block; position: absolute; z-index: 0; right: -18vw; bottom: var(--mmh, 96px); width: 78vw; opacity: .55; }
   .menu-links { position: relative; z-index: 1; }
 }
+
+/* Loading screen: flat lime stage, one random Jose + Johnny loop, fades out on load */
+.loader { position: fixed; inset: 0; z-index: 100; background: #c7ff3e; color: #10110f; display: grid; place-items: center; transition: opacity .7s var(--ease), visibility 0s linear .7s; }
+.loader.leave { opacity: 0; visibility: hidden; }
+.loader-media { width: 100%; height: 100%; object-fit: contain; display: block; }
+.loader-foot { position: absolute; left: max(var(--pad, 24px), 24px); right: max(var(--pad, 24px), 24px); bottom: max(24px, env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
+.loader-mark { font-family: var(--display); font-weight: 700; letter-spacing: -0.04em; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1; white-space: nowrap; }
+.loader-mark i { display: inline-block; width: .24em; height: .24em; margin: 0 .04em; border-radius: 50%; background: #10110f; vertical-align: .05em; }
+.loader-mark b { font-weight: 500; opacity: .55; }
+.loader-bar { flex: 1; height: 3px; background: color-mix(in srgb, #10110f 14%, transparent); border-radius: 2px; overflow: hidden; }
+.loader-bar > span { display: block; height: 100%; background: #10110f; transform-origin: 0 50%; transition: transform .25s linear; }
+html.is-loading { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .loader { transition: opacity .2s linear, visibility 0s linear .2s; } }

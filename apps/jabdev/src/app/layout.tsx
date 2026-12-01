@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Quicksand } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { InquireSection } from "@/components/chrome/InquireSection";
+import { Loader } from "@/components/chrome/Loader";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
 import { BgChar } from "@/components/effects/BgChar";
 import { SmoothScroll } from "@/components/effects/SmoothScroll";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body>
         <SmoothScroll />
+        <Loader />
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, first-party SVG sprite */}
         <div hidden dangerouslySetInnerHTML={{ __html: GLYPH_SPRITE }} />
         <SiteChrome />
