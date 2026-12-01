@@ -280,11 +280,6 @@ html.menu-open body::before { background: #0a0b09; }
   @keyframes charIn { from { opacity: 0; transform: translateY(40px) scale(.96); } }
   @keyframes charFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 }
-@media (max-width: 600px) {
-  .cap-card { min-height: 0; padding-bottom: 0; }
-  .cap-card > :not(.cap-card-char) { max-width: none; }
-  .cap-card-char { position: relative; right: auto; height: 360px; max-width: 100%; align-self: flex-end; margin-top: 8px; }
-}
 @media (prefers-reduced-motion: no-preference) { .cap-card:not([hidden]) { animation: capIn .45s var(--ease); } @keyframes capIn { from { opacity: 0; transform: translateY(12px); } } }
 .cap-card-emo { width: 88px; height: 88px; border-radius: 26px; display: grid; place-items: center; background: var(--signal); font-size: 52px; line-height: 1; }
 .cap-card-emo .emo { width: 1em; height: 1em; margin: 0; vertical-align: 0; }
@@ -296,11 +291,27 @@ html.menu-open body::before { background: #0a0b09; }
 .cap-card-work .pill-solid { background: var(--bg); color: var(--fg); }
 .cap-card-work .pill-solid:hover { background: var(--signal); color: var(--on-signal); }
 .cap-card-work .pill .arr { width: 12px; height: 12px; }
+/* phones + tablets: no tile toggle; every capability is its own stacked card */
 @media (max-width: 860px) {
   .capx { grid-template-columns: minmax(0, 1fr); }
-  .cap-tiles, .cap-cards { grid-column: 1 / -1; }
+  .cap-tiles { display: none; }
+  .cap-cards { grid-column: 1 / -1; gap: 14px; }
+  /* beats the global [hidden] rule: on small screens every card shows */
+  .capx .cap-card[hidden] { display: flex !important; }
+  .cap-card { min-height: 0; height: auto; gap: 14px; padding: 0 0 22px; border-radius: 26px; animation: none !important; }
+  .cap-card > :not(.cap-card-char) { max-width: none; margin-inline: 22px; }
+  .cap-card-char {
+    position: relative; inset: auto; order: -1; display: block; width: 100%; max-width: none; height: min(78vw, 340px);
+    object-fit: contain; object-position: center bottom; padding-top: 18px; margin-bottom: 6px;
+    filter: none; animation: none !important;
+  }
+  .cap-card > .cap-card-emo { position: absolute; top: 16px; left: 16px; margin: 0; width: 56px; height: 56px; border-radius: 18px; font-size: 34px; background: var(--bg); color: var(--signal); }
+  .cap-card > .cap-card-emo .gl { fill: var(--signal); color: var(--signal); stroke: none; }
+  .cap-card-h { font-size: clamp(2rem, 9.6vw, 3.4rem); }
+  .cap-card-d { font-size: 1.05rem; }
+  .cap-card-tags .pill { font-size: .85rem; padding-block: 6px; }
+  .cap-card-work { margin-top: 4px; padding-top: 16px; }
 }
-@media (max-width: 420px) { .cap-tiles { grid-template-columns: minmax(0, 1fr); } .cap-tile { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; } }
 
 /* Services: color blocks */
 /* Tiles sit exactly between the two page rails; text lines up with the page content edge */
