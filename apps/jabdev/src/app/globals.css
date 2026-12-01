@@ -39,6 +39,13 @@
 .rails::before { left: max(var(--rail), calc((100% - 1440px) / 2 + var(--rail))); }
 .rails::after { right: max(var(--rail), calc((100% - 1440px) / 2 + var(--rail))); }
 main, footer { position: relative; z-index: 1; }
+/* the falling cast (fixed, behind the page) only shows in the hero: every section after it is
+   solid, so the cast never peeks through gaps further down */
+main > section:not(.hero), .inq { background: var(--bg); }
+/* the pinned statement is a full screen on its own: no extra section padding around it */
+.sec.statement { padding-block: 0; display: flow-root; }
+/* phones show the plain sentence (no pinned scene): give it room */
+@media (max-width: 860px) { .sec.statement .kt:not(.kt-on) .quote { padding-block: clamp(72px, 16vw, 120px); } }
 .x { position: relative; border-top: 1px solid var(--grid); }
 .x::before, .x::after {
   content: ""; position: absolute; top: -6px; width: 11px; height: 11px; z-index: 2; pointer-events: none;
@@ -258,7 +265,7 @@ html.menu-open body::before { background: #0a0b09; }
 @media (max-width: 860px) { .sec-head .lbl, .sec-head h2 { grid-column: 1 / -1; } }
 
 /* Capabilities: 4-column grid. Cols 1-2 = 2 x 3 tiles, cols 3-4 = detail card */
-.cap-title, .capx { margin-inline: calc(50% - 50vw + var(--rail) + 12px); }
+/* contained to the page width (.wrap), like the other sections */
 .cap-title { font-size: clamp(2.6rem, 8vw, 9rem); padding-top: clamp(48px, 7vw, 104px); margin-bottom: clamp(28px, 4vw, 56px); }
 .capx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-bottom: clamp(64px, 8vw, 120px); }
 .cap-tiles { grid-column: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
@@ -269,7 +276,9 @@ html.menu-open body::before { background: #0a0b09; }
   text-align: left; font: inherit; cursor: pointer; transition: background .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease);
 }
 .cap-tile .emo { width: 56px; height: 56px; font-size: 40px; line-height: 56px; margin: 0; vertical-align: 0; }
-.cap-tile-t { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: -0.04em; line-height: .95; font-size: clamp(1.4rem, 2.4vw, 2.8rem); text-wrap: balance; }
+/* sized to the tile, not the screen, so the longest word (ENGINEERING) always fits */
+.cap-tile { container-type: inline-size; }
+.cap-tile-t { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: -0.04em; line-height: .95; font-size: clamp(1.05rem, 10.5cqi, 2.6rem); text-wrap: balance; }
 .cap-tile:hover { border-color: var(--fg); transform: translateY(-2px); }
 .cap-tile[aria-expanded="true"] { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
 .cap-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 22px; height: 100%; min-height: clamp(520px, 44vw, 860px); padding: clamp(24px, 3vw, 44px); border-radius: 28px; background: var(--fg); color: var(--bg); }
@@ -283,7 +292,9 @@ html.menu-open body::before { background: #0a0b09; }
 @media (prefers-reduced-motion: no-preference) { .cap-card:not([hidden]) { animation: capIn .45s var(--ease); } @keyframes capIn { from { opacity: 0; transform: translateY(12px); } } }
 .cap-card-emo { width: 88px; height: 88px; border-radius: 26px; display: grid; place-items: center; background: var(--signal); font-size: 52px; line-height: 1; }
 .cap-card-emo .emo { width: 1em; height: 1em; margin: 0; vertical-align: 0; }
-.cap-card-h { margin: 0; font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: -0.045em; line-height: .92; font-size: clamp(2.4rem, 5.4vw, 6.4rem); }
+/* sized to the card: the title sits in the left 54%, next to the character */
+.cap-card { container-type: inline-size; }
+.cap-card-h { margin: 0; font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: -0.045em; line-height: .92; font-size: clamp(2rem, 8.4cqi, 6rem); }
 .cap-card-d { margin: 0; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; max-width: 30em; text-wrap: pretty; }
 .cap-card-tags, .cap-card-work { display: flex; flex-wrap: wrap; gap: 8px; }
 .cap-card-tags .pill { cursor: default; border-color: color-mix(in srgb, var(--bg) 30%, transparent); }
@@ -345,7 +356,38 @@ html.menu-open body::before { background: #0a0b09; }
 /* Work quote (Habito-style statement) */
 .quote { text-align: center; display: grid; justify-items: center; align-content: center; gap: clamp(20px, 3vw, 36px); min-height: min(100svh, 1100px); padding-block: clamp(48px, 8vh, 120px); margin-top: calc(-1 * clamp(72px, 10vw, 140px)); margin-bottom: clamp(48px, 6vw, 96px); }
 .quote h2.qx { font-size: clamp(2.4rem, 7vw, 8rem); max-width: 14em; }
-.qx .w { display: inline-block; opacity: var(--o, 1); transform: translateY(calc((1 - var(--o, 1)) * 0.18em)); transition: opacity .2s linear; }
+.qx .w { display: inline-block; will-change: transform, opacity; }
+/* ---- statement (WorkQuote): a camera over the finished quote; icons flood the background ---- */
+.kt { position: relative; }
+.kt[data-theme="ink"] { --kbg: #10110f; --kfg: #f2f0e8; --kacc: #c7ff3e; }
+.kt[data-theme="lime"] { --kbg: #c7ff3e; --kfg: #10110f; --kacc: #10110f; }
+.kt.kt-on {
+  height: 100svh; display: grid; place-items: center; overflow: hidden; margin-bottom: 0;
+  background: var(--kbg);
+}
+.kt.kt-on .quote { margin: 0; min-height: 0; padding: 0 var(--pad); }
+.kt.kt-on .qx { color: var(--kfg); will-change: transform; }
+.kt.kt-on .qx .w.hl { color: var(--kacc); -webkit-text-stroke: 0; }
+.kt.kt-on .qx .gl { fill: var(--kacc); color: var(--kacc); stroke: none; animation: none; }
+.kt .k-fx, .kt .k-iris { display: none; }
+.kt.kt-on .k-fx, .kt.kt-on .k-iris {
+  display: block; position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; visibility: hidden; pointer-events: none;
+}
+.kt .k-fx svg { display: block; width: 100%; height: 100%; fill: currentColor; color: inherit; }
+.kt .k-iris { width: 20px; height: 20px; border-radius: 50%; background: #10110f; }
+/* voxel icons that accompany each beat */
+.kt .k-vox { display: none; }
+.kt.kt-on .k-vox { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.kt .kv { position: absolute; width: calc(var(--s) * min(12vw, 19vh)); height: auto; translate: -50% -50%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .35)); }
+html.kt-pinned .vox-field { visibility: hidden; }
+/* letters rise out of a mask on each word */
+.kt.kt-on .qx .w:not(.ac-sh) { overflow: clip; padding-block: .08em .16em; margin-block: -.08em -.16em; }
+.kt.kt-on .qx .w .c { display: inline-block; }
+/* while a phrase is shown big, the rest of the quote steps back */
+.kt.kt-on .qx .w { position: relative; transition: color .25s; }
+.kt.kt-on .qx .w[data-cur="1"] { z-index: 3; }
+.kt.kt-on[data-focus="on"] .qx .w:not([data-cur="1"]) { color: color-mix(in srgb, var(--kfg) 16%, transparent); }
+.kt.kt-on[data-focus="on"] .qx .ac-sh:not([data-cur="1"]) .gl { fill: color-mix(in srgb, var(--kacc) 16%, transparent); }
 .qx .w.hl { color: var(--signal); -webkit-text-stroke: 1px color-mix(in srgb, var(--fg) 25%, transparent); }
 .quote-hint { display: inline-flex; align-items: center; gap: 10px; }
 .quote-hint i { width: 1px; height: 36px; background: linear-gradient(var(--fg), transparent); display: block; }
@@ -496,6 +538,8 @@ html.case-open { overflow: hidden; }
 .pr strong { font-weight: 500; font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1.15; }
 @media (max-width: 860px) { .principles > div { grid-template-columns: 1fr 1fr; } }
 /* Skills marquee (Tigranz-style band): big type, lime logos, star separators, hairlines */
+.skills-sec { padding-block: clamp(36px, 4.5vw, 64px); }
+.skills-sec .skills { margin-top: 0; }
 .skills { margin-top: clamp(48px, 6vw, 88px); margin-inline: calc(50% - 50vw); background: var(--signal); color: var(--on-signal); --fg: var(--on-signal); }
 .lm-row { display: flex; overflow: hidden; padding-block: clamp(22px, 3vw, 40px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .lm-track { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex: none; will-change: transform; }
@@ -847,7 +891,7 @@ html.case-open { overflow: hidden; }
 .inq .open-pills .pill { cursor: default; color: var(--inv-fg); }
 
 /* About: full-width black block in both themes (covers the falling character) */
-#about { position: relative; z-index: 1; background: #10110f; --bg: #10110f; --fg: #f2f0e8; --muted: #9b9d95; --line: #2e2f2b; --grid: rgba(242,240,232,.12); color: var(--fg); padding-bottom: 0; }
+#about { position: relative; z-index: 1; background: #10110f; --bg: #10110f; --fg: #f2f0e8; --muted: #9b9d95; --line: #2e2f2b; --grid: rgba(242,240,232,.12); color: var(--fg); }
 #about .skills { margin-bottom: 0; }
 
 /* Contact: black in both themes, giant two-line email with drawn underlines */
@@ -1191,7 +1235,8 @@ html.face-open { overflow: hidden; }
   .menu-links a:hover .mg { transform: scale(1.3) rotate(-25deg); }
   .menu-links a:hover .mg .gl.spin { animation-duration: 1.6s; }
   .menu-me img { transition: transform .9s cubic-bezier(.2, .9, .2, 1), opacity .4s; }
-  .menu.open:has(.menu-links a:hover) .menu-face { transform: rotate(-3deg) translateX(-1%); }
+  /* nudge only: rotating the whole face (neck and shirt too) opened a wedge at its bottom edge */
+  .menu.open:has(.menu-links a:hover) .menu-face { transform: translateX(-1.5%); }
 }
 @media (prefers-reduced-motion: reduce) { .menu-links a:hover .w, .menu-links a:focus-visible .w { color: var(--signal); } }
 
@@ -1416,6 +1461,16 @@ html.scrolled:not(.menu-open) .mark-av { transform: scale(.86); }
 .tb-i:hover .tb-ic { background: var(--signal); border-color: var(--signal); color: var(--on-signal); transform: translateY(-3px) rotate(-4deg); }
 .tb-i:hover .tb-tip { opacity: 1; translate: -50% 0; }
 @media (hover: none) { .tb-tip { display: none; } }
+/* capability card: skill icons (dark chips on the cream card), name on hover, focus or tap */
+.cap-tb { gap: 10px; }
+.cap-tb li { list-style: none; }
+.cap-tb .tb-i { display: block; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: default; }
+.cap-tb .tb-ic { width: clamp(48px, 3.8vw, 58px); border-radius: 16px; border-color: transparent; background: var(--bg); color: var(--fg); }
+.cap-tb .logo.line { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cap-tb .tb-tip { background: var(--bg); color: var(--fg); font-size: .9rem; }
+.cap-tb .tb-i:hover .tb-ic, .cap-tb .tb-i:focus-visible .tb-ic { background: var(--signal); color: var(--on-signal); transform: translateY(-3px) rotate(-4deg); }
+.cap-tb .tb-i:hover .tb-tip, .cap-tb .tb-i:focus .tb-tip { opacity: 1; translate: -50% 0; }
+@media (hover: none) { .cap-tb .tb-tip { display: block; } }
 
 /* Contact figure: Rive rig (bones + mesh) replaces the two-layer CSS rig */
 .rig { aspect-ratio: 1069 / 1400; }

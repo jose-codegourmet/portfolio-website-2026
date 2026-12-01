@@ -6,6 +6,7 @@ import { EMAIL } from "@/data/site";
 import { CONTACT_VOXELS } from "@/data/voxels";
 import { prefersReducedMotion } from "@/lib/motion";
 import { VoxelField } from "../effects/VoxelField";
+import { Reveal } from "../motion/Reveal";
 import { Emo } from "../ui/Glyph";
 import { GlyphText } from "../ui/GlyphText";
 import { SocialLinks } from "../ui/Socials";
@@ -75,9 +76,11 @@ export function InquireSection() {
             <Emo e="1f44b" />
           </span>
         </figure>
-        <h2 className="inq-h" id="inq-h" aria-label="Let's talk">
-          <GlyphText as="span" className="inq-hw" id="inq-hw" text="let's talk" aria-hidden />
-        </h2>
+        <Reveal mask>
+          <h2 className="inq-h" id="inq-h" aria-label="Let's talk">
+            <GlyphText as="span" className="inq-hw" id="inq-hw" text="let's talk" aria-hidden />
+          </h2>
+        </Reveal>
         <a
           className="big-mail"
           id="email"
@@ -94,7 +97,7 @@ export function InquireSection() {
             <span className="bm-tld">io</span>
           </span>
         </a>
-        <div className="inq-row2">
+        <Reveal className="inq-row2" delay={0.1}>
           <div className="open">
             <p className="open-h">I&apos;m open to</p>
             <div className="open-pills">
@@ -120,7 +123,7 @@ export function InquireSection() {
           <div className="socials">
             <SocialLinks large />
           </div>
-        </div>
+        </Reveal>
         <div className="grid foot muted">
           <span>© 2026 JAB.DEV</span>
           <span>Cebu · GMT+8</span>

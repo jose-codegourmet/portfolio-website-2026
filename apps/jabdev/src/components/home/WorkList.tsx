@@ -1,17 +1,30 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { matchesTab, PROJECTS, type Project } from "@/data/projects";
 import { TABS, type Tab } from "@/data/site";
 import { scramble } from "@/lib/motion";
+import { VIEW } from "../motion/Reveal";
 import { Arrow } from "../ui/Glyph";
 
 const STORE = "jab-tab";
 
+/* rows rise in as they enter; ones arriving together step in one after another */
+const row = {
+  hidden: { opacity: 0, y: 22 },
+  show: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const, delay: (i % 6) * 0.06 },
+  }),
+};
+
 /** Filter tabs + expandable project index, with a cursor-following screenshot preview. */
 export function WorkList() {
   const router = useRouter();
+  const reduced = useReducedMotion();
   const [active, setActive] = useState<Tab>("All");
   const [peek, setPeek] = useState<Project | null>(null);
   const peekRef = useRef<HTMLDivElement>(null);
@@ -126,8 +139,16 @@ export function WorkList() {
         ))}
       </div>
       <div className="list" id="list" tabIndex={-1} ref={listRef}>
-        {PROJECTS.filter((p) => matchesTab(p, active)).map((p) => (
-          <div key={p.slug} className={`item ${p.status}`}>
+        {PROJECTS.filter((p) => matchesTab(p, active)).map((p, i) => (
+          <motion.div
+            key={p.slug}
+            className={`item ${p.status}`}
+            variants={row}
+            custom={i}
+            initial={reduced ? false : "hidden"}
+            whileInView="show"
+            viewport={VIEW}
+          >
             <button
               type="button"
               className="case-open"
@@ -140,7 +161,7 @@ export function WorkList() {
               <span className="y">{p.year}</span>
               <Arrow />
             </button>
-          </div>
+          </motion.div>
         ))}
       </div>
       <div className={peek ? "peek on" : "peek"} id="peek" ref={peekRef} aria-hidden="true">

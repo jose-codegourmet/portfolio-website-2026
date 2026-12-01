@@ -7,7 +7,9 @@ import { prefersReducedMotion } from "@/lib/motion";
 /* stable across renders: a new Layout each render would re-create the Rive instance */
 const FACE_LAYOUT = new Layout({ fit: Fit.Contain, alignment: Alignment.BottomCenter });
 
-/* how far the pupils may travel inside the eye whites, and the head tilt, in artboard units */
+/* how far the pupils may travel inside the eye whites (artboard units), and the head tilt in
+   degrees. Tilt bends the rig's neck and skull bones by this much each, so the head leans while
+   the shirt and the bottom edge stay put */
 const LOOK_X = 22;
 const LOOK_Y = 12;
 const TILT = 3;

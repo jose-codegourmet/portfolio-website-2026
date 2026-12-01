@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { WORDMARKS } from "@/data/site";
 import { prefersReducedMotion } from "@/lib/motion";
+import { Reveal } from "../motion/Reveal";
 
 const style = (n: string) => (WORDMARKS.indexOf(n) % 2 ? "alt" : "");
 
@@ -57,13 +58,13 @@ export function Marks() {
       style={{ paddingTop: "clamp(40px,5vw,72px)" }}
     >
       <div className="wrap">
-        <div className="marks-head">
+        <Reveal className="marks-head">
           <p id="marks-h">Teams I&apos;ve built products with</p>
           <span className="pill pill-ghost marks-count">
             <i aria-hidden="true" />
             20 teams · 2019 to 2025
           </span>
-        </div>
+        </Reveal>
         <div className="slots" id="slots" ref={host} style={{ "--n": n } as React.CSSProperties}>
           {WORDMARKS.slice(0, n).map((nm) => (
             <div key={`${n}-${nm}`} className="slot">
