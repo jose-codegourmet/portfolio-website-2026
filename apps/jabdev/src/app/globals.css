@@ -1248,7 +1248,16 @@ html.scrolled:not(.menu-open) .mark-av { transform: scale(.86); }
 .menu-links { position: relative; z-index: 2; }
 .menu-meta { position: relative; z-index: 3; }
 .menu-face { position: absolute; z-index: 1; margin: 0; right: -6vw; bottom: var(--mmh, 96px); width: min(calc(100vh - var(--mmh, 96px) + 18vh), 66vw); align-self: auto; justify-self: auto; }
-.menu-face::before { width: 90%; transform: translate(-50%, 35%); }
+/* the glow used to hang below the screen and made the menu scroll: same circle, but its box now
+   ends at the menu's bottom edge (face width = 100cqw; circle radius .438 x 90% wide, centred .15 x 90% above the face's bottom) */
+.menu-face { container-type: inline-size; }
+/* short desktop windows: the five words must still fit above the email line */
+@media (min-width: 861px) and (max-height: 720px) { .menu-links .w { font-size: 12vh; } }
+.menu-face::before {
+  width: 90%; aspect-ratio: auto; border-radius: 0; transform: translateX(-50%);
+  bottom: calc(-1 * var(--mmh, 96px)); height: calc(53.1cqw + var(--mmh, 96px));
+  background: radial-gradient(circle 39.4cqw at 50% 39.4cqw, color-mix(in srgb, var(--signal) 20%, transparent), transparent);
+}
 
 
 
