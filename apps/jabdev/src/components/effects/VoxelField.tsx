@@ -36,6 +36,33 @@ const rectOf = (el: Element) => {
   }
   return el.getBoundingClientRect();
 };
+/* every voxel on the page, across fields: the scroll range over which it can be on screen */
+type Seen = { name: string; from: number; to: number };
+const registry = new Map<HTMLElement, Seen[]>();
+
+/** Scroll positions at which a voxel at page y (size s, parallax k) is anywhere in the viewport. */
+const visibleRange = (y: number, s: number, k: number, vh: number) => {
+  const slack = 60; /* pointer parallax + float animation */
+  return {
+    from: y - (vh + slack - (vh / 2) * k) / (1 - k),
+    to: y + (s + slack + (vh / 2) * k) / (1 - k),
+  };
+};
+
+/** An icon that no other voxel on the page shows while this one can be on screen. */
+const chooseName = (from: number, to: number) => {
+  const clash = new Map<string, number>();
+  for (const list of registry.values())
+    for (const v of list) {
+      const overlap = Math.min(to, v.to) - Math.max(from, v.from);
+      if (overlap > 0) clash.set(v.name, Math.max(clash.get(v.name) ?? 0, overlap));
+    }
+  const free = ALL.filter((n) => !clash.has(n));
+  if (free.length) return free[Math.floor(Math.random() * free.length)];
+  /* crowded: the icon that overlaps the least */
+  return ALL.reduce((a, b) => ((clash.get(a) ?? 0) <= (clash.get(b) ?? 0) ? a : b));
+};
+
 const pick = (): Depth => {
   const r = Math.random();
   return r < DEPTH.far.w ? "far" : r < DEPTH.far.w + DEPTH.mid.w ? "mid" : "near";
@@ -84,13 +111,16 @@ export function VoxelField({ layout }: { layout?: VoxPlacement[] }) {
       lastH = H;
       field.replaceChildren();
       items = [];
+      const seen: Seen[] = [];
+      registry.set(field, seen);
       /* phones: no voxel layer (desktop placements would sit on text, and it saves the downloads) */
       if (W < 300 || window.matchMedia("(max-width: 760px)").matches) return;
-      let bag: string[] = [];
+      const vh = window.innerHeight;
       const spawn = (n: number, d: Depth, x: number, y: number, s: number, top: number) => {
-        if (!bag.length) bag = ALL.slice().sort(() => Math.random() - 0.5);
-        const name = bag.pop();
         const cfg = DEPTH[d];
+        const range = visibleRange(y + top + window.scrollY, s, cfg.k, vh);
+        const name = chooseName(range.from, range.to);
+        seen.push({ name, ...range });
         const el = document.createElement("div");
         el.className = `vox vox-${d} in`;
         el.style.cssText = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--s:${s.toFixed(0)}px;--r:${(Math.random() * 44 - 22).toFixed(1)}deg;--d:${(3.2 + Math.random() * 3.4).toFixed(2)}s;--dl:${(-Math.random() * 4).toFixed(2)}s;--ad:${(Math.min(n, 8) * 0.07).toFixed(2)}s`;
@@ -124,7 +154,6 @@ export function VoxelField({ layout }: { layout?: VoxPlacement[] }) {
       /* hand-placed: keep each voxel's spot, but slide it outward (away from the page centre)
          until it clears text and controls, with room for its parallax drift */
       if (layout) {
-        const vh = window.innerHeight;
         layout.forEach((p, n) => {
           const a = document.querySelector(p.anchor);
           if (!a) return;
@@ -223,6 +252,7 @@ export function VoxelField({ layout }: { layout?: VoxPlacement[] }) {
       window.clearTimeout(bt);
       cancelAnimationFrame(raf);
       ro.disconnect();
+      registry.delete(field);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("pointermove", onMove);
     };
