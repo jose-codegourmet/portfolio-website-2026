@@ -1519,3 +1519,19 @@ picture { display: contents; }
   .mm-acts { grid-template-columns: repeat(4, 44px); }
   .mm-acts .pill-signal { grid-column: 1 / -1; }
 }
+
+/* Avatar dialog: iOS Safari ignores border-radius + overflow clipping on 3D-transformed children,
+   so clip the orb with clip-path and a mask too */
+.face-orb { clip-path: circle(50% at 50% 50%); -webkit-mask-image: -webkit-radial-gradient(white, black); mask-image: radial-gradient(white, black); }
+
+/* Mobile hero: the cast sits in the background behind the copy; the badge stays on top and tappable */
+@media (max-width: 860px) {
+  .hero { min-height: 100svh; padding-bottom: 38vw; }
+  .hero-cast { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: min(150vw, 680px); margin: 0; }
+  .hero-cast::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 26%, transparent 52%); pointer-events: none; }
+  .hc-jose { right: -10vw; top: auto; bottom: 10%; width: 92vw; max-width: 500px; }
+  .hc-johnny { left: 0; bottom: 3%; width: 50vw; max-width: 300px; }
+  .hero-row .ring { position: relative; z-index: 3; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .hero-row .ring::before { content: ""; position: absolute; inset: 4%; z-index: -1; border-radius: 50%; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .hero-row .ring:active .core { transform: scale(.94); background: var(--signal); color: var(--on-signal); }
+}
