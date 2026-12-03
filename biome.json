@@ -37,39 +37,5 @@
         }
       }
     }
-  },
-  "overrides": [
-    {
-      "includes": [
-        "apps/web/src/components/**",
-        "apps/web/src/stories/**",
-        "apps/web/src/hooks/**"
-      ],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "useFocusableInteractive": "off",
-            "useSemanticElements": "off",
-            "useAriaPropsForRole": "off",
-            "noLabelWithoutControl": "off",
-            "noSvgWithoutTitle": "off",
-            "useKeyWithClickEvents": "off",
-            "noRedundantRoles": "off"
-          },
-          "security": {
-            "noDangerouslySetInnerHtml": "off"
-          },
-          "suspicious": {
-            "noArrayIndexKey": "off",
-            "noDocumentCookie": "off",
-            "noDoubleEquals": "off"
-          },
-          "correctness": {
-            "noUnusedImports": "off",
-            "useExhaustiveDependencies": "off"
-          }
-        }
-      }
-    }
-  ]
+  }
 }

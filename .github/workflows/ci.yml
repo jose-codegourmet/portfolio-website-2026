@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, Typecheck, Storybook
+    name: Lint, Typecheck, Build
     runs-on: ubuntu-latest
 
     steps:
@@ -44,8 +44,8 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Build Storybook
-        run: pnpm run build-storybook
+      - name: Build
+        run: pnpm run build
 
       # Uncomment when test runner is added:
       # - name: Test
