@@ -2122,3 +2122,51 @@ main.jn.jn-live > section.jn-hello { --bk: clamp(0, (var(--p, 0) - .42) / .38, 1
 .lx-tech b { font: 700 .8rem/1 var(--display); }
 .lx-tech:hover { background: var(--signal); color: var(--on-signal); transform: translateY(-2px) rotate(-6deg); box-shadow: none; }
 @media (min-width: 861px) { .hero-cast-tips { display: none; } }
+
+/* Labs: same skeleton as a case study with its own voice (mono `//` labels, blueprint dots,
+   a spec-sheet feature list) so it never reads as client work */
+.lab-mono { font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; text-transform: none; }
+.lab-k { margin: 0; font-family: var(--mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.lab-k span { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 5px; background: var(--signal); color: var(--on-signal); letter-spacing: .02em; }
+.lab-head { position: relative; isolation: isolate; }
+.lab-head::before { content: ""; position: absolute; z-index: -1; inset: -40px calc(50% - 50vw) -24px; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 22%, transparent) 1.1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .5) 60%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .5) 60%, transparent 100%); }
+.lab-os .dot { background: var(--on-signal); }
+.lab-count b { font-family: var(--mono); }
+.lab-facts dd a:not(.pill) { color: inherit; font-family: var(--mono); font-size: .92em; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.lab-why { border-top-style: dashed; }
+.lab-inside { border-top-style: dashed; }
+.lab-sec { border-top-style: dashed; }
+
+/* spec-sheet features */
+.lab-feats { list-style: none; margin: 0; padding: 0; counter-reset: f; border-top: 1px solid var(--fg); }
+.lab-feats li { display: grid; grid-template-columns: 48px minmax(0, 2fr) minmax(0, 3fr); gap: 4px 20px; align-items: baseline; padding: 20px 12px; border-bottom: 1px dashed var(--grid); transition: background .35s var(--ease), padding .35s var(--ease); }
+.lab-feats li:hover { background: color-mix(in srgb, var(--signal) 22%, transparent); padding-left: 18px; }
+.lab-feat-n { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.lab-feat-t { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1; font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
+.lab-feat-d { color: var(--muted); font-size: clamp(1rem, 1.15vw, 1.1rem); line-height: 1.45; }
+
+/* /labs list */
+.lab-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+.lab-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: start; min-width: 0; }
+.lab-card-media { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; background: #0d0e0c; }
+.lab-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.lab-card-media:hover img { transform: scale(1.04); }
+.lab-card-tag { position: absolute; top: 16px; left: 16px; padding: 7px 10px; border-radius: 6px; background: var(--signal); color: #10110f; font: 600 .78rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.lab-card-media .go { position: absolute; right: 16px; bottom: 16px; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--signal); color: #10110f; transform: scale(.4); opacity: 0; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), opacity .25s; }
+.lab-card-media .go .arr { width: 40%; height: 40%; stroke-width: 2.4; }
+.lab-card-media:hover .go { transform: none; opacity: 1; }
+.lab-card-body { display: grid; gap: 12px; padding: clamp(20px, 2.4vw, 32px) 4px 0; }
+.lab-card-t { margin: 0; font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: -0.045em; line-height: .92; font-size: clamp(2rem, 3.4vw, 3.4rem); }
+.lab-card-t a { color: inherit; text-decoration: none; }
+.lab-card-t a:hover { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.lab-card-k { margin: 0; font-family: var(--mono); font-size: .82rem; color: var(--muted); letter-spacing: .02em; }
+.lab-card-d { margin: 0; font-size: clamp(1.05rem, 1.3vw, 1.25rem); line-height: 1.45; max-width: 36em; }
+.lab-card-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.lx-t a { color: inherit; text-decoration: none; }
+@media (max-width: 860px) {
+  .lab-list { grid-template-columns: minmax(0, 1fr); }
+  .lab-feats li { grid-template-columns: 40px minmax(0, 1fr); }
+  .lab-feat-d { grid-column: 2; }
+}

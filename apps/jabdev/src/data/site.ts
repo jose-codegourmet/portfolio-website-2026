@@ -120,34 +120,6 @@ export const SKILLS: [group: string, items: Skill[]][] = [
   ],
 ];
 
-export type Lab = {
-  title: string;
-  stack: string[];
-  desc: string;
-  live: string;
-  github: string;
-  image: string;
-};
-
-export const LABS: Lab[] = [
-  {
-    title: "Marketing Web Template",
-    stack: ["Next.js 16", "React 19", "Tailwind 4", "shadcn/ui"],
-    desc: "A production-ready foundation for polished marketing, landing, portfolio, and product websites.",
-    live: "https://fe-template.joseadrianbuctuanon.dev/",
-    github: "https://github.com/jose-codegourmet/fe-template",
-    image: "/labs/fe-template.webp",
-  },
-  {
-    title: "Multi-Web Monorepo",
-    stack: ["Next.js 16", "Prisma", "Supabase", "Turborepo"],
-    desc: "A full-stack monorepo for teams building a public marketing site and an authenticated admin portal.",
-    live: "https://fe-template-web-9t3u.vercel.app/",
-    github: "https://github.com/jose-codegourmet/fe-multi-web-template",
-    image: "/labs/fe-multi-web-template.webp",
-  },
-];
-
 export type NavLink = { href: string; label: string; glyph: GlyphName; blurb: string };
 
 export const NAV: NavLink[] = [

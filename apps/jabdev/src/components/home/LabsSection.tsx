@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LABS } from "@/data/site";
+import { LABS } from "@/data/labs";
 import { Parallax, Reveal, Stagger, StaggerItem } from "../motion/Reveal";
 import { Arrow } from "../ui/Glyph";
 import { GlyphText } from "../ui/GlyphText";
@@ -12,24 +12,22 @@ export function LabsSection() {
       <div className="wrap">
         <Parallax speed={0.05}>
           <Reveal className="grid sec-head" mask>
-            <GlyphText as="h2" className="disp" id="labs-h" text="Open source" underline />
+            <GlyphText as="h2" className="disp" id="labs-h" text="Labs" underline />
           </Reveal>
         </Parallax>
         <Reveal as="p" className="lx-lead" delay={0.1}>
-          Two open-source templates I start real products from. Free to fork, production-ready, and
-          kept up to date.
+          Open-source templates I start real products from. Free to fork, production-ready, and kept
+          up to date.
         </Reveal>
         <Stagger className="lx" id="labs-list">
           {LABS.map((l, i) => (
-            <StaggerItem key={l.title} as="article" className="lx-card">
-              <a
+            <StaggerItem key={l.slug} as="article" className="lx-card">
+              <Link
                 className="lx-shot"
-                href={l.live}
-                target="_blank"
-                rel="noopener"
-                aria-label={`${l.title} live demo`}
+                href={`/labs/${l.slug}`}
+                aria-label={`${l.title}: ${l.kind}`}
               >
-                <Pic src={l.image} alt={`${l.title} preview`} loading="lazy" decoding="async" />
+                <Pic src={l.thumb} alt="" loading="lazy" decoding="async" />
                 <span className="lx-badge">
                   <i aria-hidden="true" />
                   Open source
@@ -37,14 +35,21 @@ export function LabsSection() {
                 <span className="go" aria-hidden="true">
                   <Arrow />
                 </span>
-              </a>
+              </Link>
               <div className="lx-body">
-                <span className="lx-n">0{i + 1}</span>
-                <h3 className="lx-t">{l.title}</h3>
-                <p className="lx-d">{l.desc}</p>
-                <TechStack items={l.stack} />
+                <span className="lx-n lab-mono">
+                  Lab {String(i + 1).padStart(2, "0")} · {l.kind}
+                </span>
+                <h3 className="lx-t">
+                  <Link href={`/labs/${l.slug}`}>{l.title}</Link>
+                </h3>
+                <p className="lx-d">{l.ex}</p>
+                <TechStack items={l.tools.slice(0, 5)} />
                 <div className="lx-acts">
-                  <a className="pill pill-signal" href={l.live} target="_blank" rel="noopener">
+                  <Link className="pill pill-signal" href={`/labs/${l.slug}`}>
+                    Read the lab &rarr;
+                  </Link>
+                  <a className="pill pill-line" href={l.live} target="_blank" rel="noopener">
                     Live demo ↗
                   </a>
                   <a className="pill pill-line" href={l.github} target="_blank" rel="noopener">
