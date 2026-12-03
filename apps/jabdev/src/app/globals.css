@@ -1577,6 +1577,11 @@ html.scrolled:not(.menu-open) .mark-av { transform: scale(.86); }
 #cards-3 .ov-t { font-size: clamp(1.3rem, 1.9vw, 2.1rem); }
 #cards-3 .ov-d { display: none; }
 #cards-3 .go { width: 44px; height: 44px; right: 12px; bottom: 12px; }
+/* Desktop: row 1 reaches ~800px tall (1280 x 16:10), row 2 scales up by the same factor */
+@media (min-width: 1024px) {
+  #cards-2 .card { width: min(1280px, 80vw); }
+  #cards-3 .card { width: min(710px, 44vw); }
+}
 
 /* Skills logo row: Embla viewport (.lm-row) + container (.lm-track) */
 .lm-row { display: block; }
