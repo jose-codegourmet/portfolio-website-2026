@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,6 +18,18 @@ import { STATUS_LABEL } from "@/data/site";
 import type { GlyphName } from "@/lib/glyphs";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/**
+ * Portrait banner for portrait screens, when the project has one:
+ * `hero.m.webp` (1080w, phones) and `hero.p.webp` (1520w, tablets / high-DPR phones).
+ */
+function heroPortrait(slug: string) {
+  const dir = `/case/${slug}`;
+  const has = (f: string) => existsSync(join(process.cwd(), "public", dir, f));
+  return has("hero.m.webp") && has("hero.p.webp")
+    ? `${dir}/hero.m.webp 1080w, ${dir}/hero.p.webp 1520w`
+    : undefined;
+}
 
 export const dynamicParams = false;
 
@@ -232,7 +246,12 @@ export default async function CaseStudyPage({ params }: Params) {
         </header>
         {p.thumb ? (
           <figure className="cs-hero">
-            <Pic src={p.thumb} alt={`${p.title} screenshot`} decoding="async" />
+            <Pic
+              src={p.thumb}
+              portrait={heroPortrait(p.slug)}
+              alt={`${p.title} screenshot`}
+              decoding="async"
+            />
           </figure>
         ) : null}
 

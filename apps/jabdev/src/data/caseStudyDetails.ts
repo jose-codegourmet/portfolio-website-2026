@@ -27,44 +27,72 @@ export const PROJECT_LINKS: Record<string, string[]> = {
 export const PROJECT_WORK: Record<string, WorkItem[]> = {
   abakada: [
     {
-      t: "Consultation",
-      d: "Audited the store's theme, apps and speed, then delivered a clear, prioritised fix plan.",
+      t: "Speed Insights",
+      d: "Reviewed the store's speed insights and pinpointed what was slowing pages down.",
     },
     {
-      t: "Shop Optimization",
-      d: "Cleaned up templates, images and navigation so collection drops load faster and sell smoother.",
+      t: "Online Store 2.0",
+      d: "Laid out what upgrading the theme to Online Store 2.0 would change and why it pays off.",
+    },
+    {
+      t: "Sections & Theme Customisation",
+      d: "Walked the team through sections and theme settings so each drop can get its own pages.",
     },
   ],
   agedandcharred: [
     {
       t: "Redesigned Home Page",
-      d: "Rebuilt the home page around hero products, brand story and seasonal campaigns.",
+      d: "A home page that sells the smoke-and-fire ritual and gets shoppers to kits fast.",
     },
     {
       t: "Optimized Product Pages",
-      d: "Sharper imagery and scannable details so kits and accessories sell with more polish.",
+      d: "Clearer kits, flavours and bundles with a shorter path to checkout.",
     },
     {
-      t: "Shop Optimization",
-      d: "Tightened theme performance and fixed UX friction to keep campaigns easy to run.",
+      t: "Online Store 2.0 Conversion",
+      d: "Converted the store from the old Shopify theme to Online Store 2.0, with sections everywhere.",
+    },
+    {
+      t: "Custom Theme Optimisation",
+      d: "Optimised the custom theme with Theme Kit, Gulp and lean Liquid so it stays fast and easy to edit.",
+    },
+    {
+      t: "Page Speed",
+      d: "Cut heavy scripts, apps and images so pages load and respond quickly.",
+    },
+    {
+      t: "SEO",
+      d: "Tidied titles, meta, headings and structured data so products are easier to find in search.",
+    },
+    {
+      t: "Responsive Design",
+      d: "Made every template hold up from small phones to wide desktops.",
     },
   ],
   chatsi: [
     {
-      t: "Widget Creation",
-      d: "Built the embeddable chat widget shoppers use to ask questions and get product guidance.",
+      t: "Chat Widget",
+      d: "Created the embeddable widget shoppers use to ask questions, compare products and add to cart.",
+    },
+    {
+      t: "Admin Dashboard",
+      d: "Created the dashboard for conversations, shoppers, recommendations and AI usage at a glance.",
+    },
+    {
+      t: "Merchant Tracker",
+      d: "Added a merchant tracker so the team can follow every merchant from one place.",
     },
     {
       t: "Client Portal",
       d: "Gave merchants one place to set brand tone, review chats and manage product knowledge.",
     },
     {
-      t: "Admin Portal",
-      d: "Internal tools to oversee tenants, support merchants and keep the platform healthy.",
+      t: "Shared API",
+      d: "One API for auth, settings, conversations and product data across the widget and portals.",
     },
     {
-      t: "API for Widget and Portals",
-      d: "One shared API for auth, settings, conversations and product data across every surface.",
+      t: "Next.js Monorepo",
+      d: "Maintained the Next.js app monorepo the widget, portals and API all ship from.",
     },
   ],
   connexiocloud: [
@@ -116,55 +144,103 @@ export const PROJECT_WORK: Record<string, WorkItem[]> = {
   fitcover: [
     {
       t: "Redesigned Home Page",
-      d: "A new home page spotlighting product ranges, promotions and the brand story.",
+      d: "A home page that leads with the products and their matte, sweat-proof finish.",
     },
     {
       t: "Optimized Product Pages",
-      d: "Clearer merchandising and smoother purchase flows across the whole catalogue.",
+      d: "Clearer shades, benefits and reviews with a smoother path to checkout.",
     },
     {
-      t: "Shop Optimization",
-      d: "Faster theme, better UX patterns and a store that handles campaign launches reliably.",
+      t: "Multi-Store Design",
+      d: "One consistent standard across several Shopify Plus storefronts.",
     },
     {
-      t: "Multi-Store Management and Design",
-      d: "Kept several regional storefronts on-brand while supporting their local differences.",
+      t: "Online Store 2.0 Conversion",
+      d: "Converted the store from the old Shopify theme to Online Store 2.0, with sections everywhere.",
+    },
+    {
+      t: "Custom Theme Optimisation",
+      d: "Optimised the custom theme with Theme Kit, Gulp and lean Liquid so it stays fast and easy to edit.",
+    },
+    {
+      t: "Page Speed",
+      d: "Cut heavy scripts, apps and images so pages load and respond quickly.",
+    },
+    {
+      t: "SEO",
+      d: "Tidied titles, meta, headings and structured data so products are easier to find in search.",
+    },
+    {
+      t: "Responsive Design",
+      d: "Made every template hold up from small phones to wide desktops.",
     },
   ],
   hangtimegear: [
     {
       t: "Redesigned Home Page",
-      d: "A home page that sells the lifestyle first, with stronger paths into featured gear.",
+      d: "A home page that shows the KOALA harness out on real adventures.",
     },
     {
       t: "Optimized Product Pages",
-      d: "Clearer details, imagery and buying cues for shoppers comparing gear.",
+      d: "Clearer product, reviews and bundles so buyers commit with confidence.",
     },
     {
-      t: "Managed Apps and Overall Store",
-      d: "Ran the store and its apps day to day, keeping tooling in step with merchandising.",
+      t: "Managed Apps and Store",
+      d: "Kept apps lean and the store running smoothly through campaigns.",
     },
     {
-      t: "Shop Optimization",
-      d: "Cleaner UX and easier upkeep so campaign updates ship without friction.",
+      t: "Online Store 2.0 Conversion",
+      d: "Converted the store from the old Shopify theme to Online Store 2.0, with sections everywhere.",
+    },
+    {
+      t: "Custom Theme Optimisation",
+      d: "Optimised the custom theme with Theme Kit, Gulp and lean Liquid so it stays fast and easy to edit.",
+    },
+    {
+      t: "Page Speed",
+      d: "Cut heavy scripts, apps and images so pages load and respond quickly.",
+    },
+    {
+      t: "SEO",
+      d: "Tidied titles, meta, headings and structured data so products are easier to find in search.",
+    },
+    {
+      t: "Responsive Design",
+      d: "Made every template hold up from small phones to wide desktops.",
     },
   ],
   intimaterose: [
     {
       t: "Redesigned Home Page",
-      d: "Clearer storytelling, product education and category discovery for new and returning customers.",
+      d: "A calmer home page that guides women to the right care quickly.",
     },
     {
       t: "Optimized Product Pages",
-      d: "Product pages that explain benefits and usage, building confidence to buy.",
+      d: "Clear, sensitive product education and a smoother path to checkout.",
     },
     {
-      t: "Shop Optimization",
-      d: "Removed friction across the shopping journey and kept merchandising easy as the brand grew.",
+      t: "Multi-Store Design",
+      d: "Kept the look consistent across several storefronts.",
     },
     {
-      t: "Multi-Store Management and Design",
-      d: "Held one quality bar across several related Shopify storefronts.",
+      t: "Online Store 2.0 Conversion",
+      d: "Converted the store from the old Shopify theme to Online Store 2.0, with sections everywhere.",
+    },
+    {
+      t: "Custom Theme Optimisation",
+      d: "Optimised the custom theme with Theme Kit, Gulp and lean Liquid so it stays fast and easy to edit.",
+    },
+    {
+      t: "Page Speed",
+      d: "Cut heavy scripts, apps and images so pages load and respond quickly.",
+    },
+    {
+      t: "SEO",
+      d: "Tidied titles, meta, headings and structured data so products are easier to find in search.",
+    },
+    {
+      t: "Responsive Design",
+      d: "Made every template hold up from small phones to wide desktops.",
     },
   ],
   iress: [
@@ -229,6 +305,10 @@ export const PROJECT_WORK: Record<string, WorkItem[]> = {
   ],
   "palazzo-flower": [
     {
+      t: "Figma Design",
+      d: "Designed the new store in Figma before a line of Liquid was written.",
+    },
+    {
       t: "Redesigned Home Page",
       d: "A home page that showcases seasonal arrangements and gets shoppers to bouquets faster.",
     },
@@ -237,34 +317,54 @@ export const PROJECT_WORK: Record<string, WorkItem[]> = {
       d: "Clearer bouquet details and a smoother path from browsing to checkout.",
     },
     {
-      t: "Applied Minimog Theme",
-      d: "Customised the Minimog theme into the foundation of the new Shopify store.",
+      t: "Menu & Cart Sidebars",
+      d: "A shop mega menu, a mobile menu sidebar and a cart sidebar that keeps shoppers on the page.",
     },
     {
-      t: "Shop Optimization",
-      d: "Better structure and speed so campaigns and catalogue updates stay manageable.",
+      t: "Online Store 2.0 Upgrade",
+      d: "Moved the store from Online Store 1.0 to 2.0 with Theme Kit, built on the Minimog theme.",
     },
     {
-      t: "Multi-Store Management and Design",
-      d: "Kept brand presentation consistent across several storefronts.",
+      t: "Speed Testing",
+      d: "Added speed testing so page performance is measured, not guessed.",
     },
     {
-      t: "Shopify OS 1 to OS 2 Upgrade",
-      d: "Upgraded to Online Store 2.0 for modern, section-based theme editing.",
+      t: "SEO",
+      d: "Set up SEO so collections and bouquets are easier to find in search.",
+    },
+    {
+      t: "Multi-Store Design",
+      d: "Kept the brand's look consistent across several storefronts.",
     },
   ],
   runpacers: [
     {
       t: "Redesigned Home Page",
-      d: "A home page that puts the running community, products and brand energy up front.",
+      d: "A home page built around races, footwear and community runs.",
     },
     {
-      t: "Added Google Analytics",
-      d: "Set up Google Analytics so merchandising and campaign decisions run on real data.",
+      t: "Google Analytics",
+      d: "Set up Google Analytics so the team can see how runners shop.",
     },
     {
-      t: "Shopify OS 1 to OS 2 Upgrade",
-      d: "Moved the store to Online Store 2.0 for flexible, section-based editing.",
+      t: "Online Store 2.0 Conversion",
+      d: "Converted the store from the old Shopify theme to Online Store 2.0, with sections everywhere.",
+    },
+    {
+      t: "Custom Theme Optimisation",
+      d: "Optimised the custom theme with Theme Kit, Gulp and lean Liquid so it stays fast and easy to edit.",
+    },
+    {
+      t: "Page Speed",
+      d: "Cut heavy scripts, apps and images so pages load and respond quickly.",
+    },
+    {
+      t: "SEO",
+      d: "Tidied titles, meta, headings and structured data so products are easier to find in search.",
+    },
+    {
+      t: "Responsive Design",
+      d: "Made every template hold up from small phones to wide desktops.",
     },
   ],
   sbx: [
@@ -330,15 +430,31 @@ export const PROJECT_WORK: Record<string, WorkItem[]> = {
   yandaaboriginalart: [
     {
       t: "Redesigned Home Page",
-      d: "A home page that makes discovering and buying artwork easier for local and overseas visitors.",
+      d: "A homepage that puts the paintings and artists first.",
     },
     {
-      t: "Added Google Analytics",
-      d: "Set up Google Analytics to show how visitors browse and engage with the gallery.",
+      t: "Google Analytics",
+      d: "Set up Google Analytics so the gallery can see what collectors look at.",
     },
     {
-      t: "Shopify OS 1 to OS 2 Upgrade",
-      d: "Upgraded to Online Store 2.0 for flexible merchandising and content sections.",
+      t: "Online Store 2.0 Conversion",
+      d: "Converted the store from the old Shopify theme to Online Store 2.0, with sections everywhere.",
+    },
+    {
+      t: "Custom Theme Optimisation",
+      d: "Optimised the custom theme with Theme Kit, Gulp and lean Liquid so it stays fast and easy to edit.",
+    },
+    {
+      t: "Page Speed",
+      d: "Cut heavy scripts, apps and images so pages load and respond quickly.",
+    },
+    {
+      t: "SEO",
+      d: "Tidied titles, meta, headings and structured data so products are easier to find in search.",
+    },
+    {
+      t: "Responsive Design",
+      d: "Made every template hold up from small phones to wide desktops.",
     },
   ],
 };
