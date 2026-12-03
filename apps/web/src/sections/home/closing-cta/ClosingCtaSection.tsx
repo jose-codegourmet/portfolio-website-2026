@@ -3,16 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/button/Button";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll/RevealOnScroll";
+import { BRAND_MEDIA } from "@/constants/hero-film-content";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
-import { SKY_WORLD } from "@/constants/sky-world-content";
 import { cn } from "@/lib/utils";
 
 export function ClosingCtaSection() {
   return (
     <RevealOnScroll>
       <section
-        className="relative border-b border-border/30 sky-world-gradient"
+        className="relative border-b border-border/30 brand-horizon"
         aria-labelledby="closing-cta-heading"
       >
         <div
@@ -59,8 +59,8 @@ export function ClosingCtaSection() {
           </div>
           <div className="relative aspect-video w-full overflow-hidden rounded-sm lg:aspect-[4/3]">
             <Image
-              src={SKY_WORLD.character.src}
-              alt={SKY_WORLD.character.alt}
+              src={BRAND_MEDIA.crocHero.src}
+              alt={BRAND_MEDIA.crocHero.alt}
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"

@@ -4,7 +4,7 @@ export const DEFAULT_SEO = {
   title: `${SITE.name} — ${SITE.role}`,
   description:
     "Senior full-stack engineer building useful products, AI-enabled systems, and high-performance web experiences. Based in the Philippines, working internationally.",
-  ogImage: "/images/brand/hero-signal-light.svg",
+  ogImage: "/images/brand/og-image.jpg",
   siteName: SITE.name,
   tagline: SITE.tagline,
 } as const;

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import DotField from "@/components/dot-field/DotField";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll/RevealOnScroll";
@@ -32,16 +33,32 @@ export function AboutIntroSection() {
               Born February 19, 1995 · Based in {SITE.locationShort}
             </p>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-            <video
-              src="/about_me_video.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="absolute inset-0 h-full w-full object-cover"
+          <figure className="relative aspect-[4/5] overflow-hidden border border-border/60 bg-muted">
+            <Image
+              src="/images/hero/headshot.png"
+              alt="Portrait of Jose Adrian Buctuanon against a deep green wall"
+              fill
+              priority
+              className="object-cover [filter:saturate(0.92)_sepia(0.14)_contrast(1.03)]"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
-          </div>
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.09] mix-blend-multiply dark:mix-blend-screen"
+              style={{
+                backgroundImage:
+                  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.6'/></svg>\")",
+              }}
+              aria-hidden
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-border/50 bg-background/85 px-4 py-2 backdrop-blur-sm dark:bg-background/70">
+              <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground">
+                Jose Adrian Buctuanon
+              </span>
+              <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground">
+                Cebu, PH
+              </span>
+            </figcaption>
+          </figure>
         </div>
         <DotField
           dotRadius={2}
@@ -113,10 +130,11 @@ export function AboutPhilosophySection() {
 
             <article className="relative overflow-hidden bg-brand-ink p-8 text-brand-clean sm:p-10">
               <div
-                className="pointer-events-none absolute inset-0 opacity-30"
+                className="pointer-events-none absolute inset-0 opacity-40"
                 style={{
-                  backgroundImage: "url(/images/brand/hero-signal-dark.svg)",
+                  backgroundImage: "url(/images/brand/croc-texture-dark.jpg)",
                   backgroundSize: "cover",
+                  backgroundPosition: "center",
                 }}
                 aria-hidden
               />

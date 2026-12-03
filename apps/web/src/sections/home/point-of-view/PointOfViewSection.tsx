@@ -1,12 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll/RevealOnScroll";
+import { BRAND_MEDIA } from "@/constants/hero-film-content";
 import { ROUTES } from "@/constants/routes";
 
 export function PointOfViewSection() {
   return (
     <RevealOnScroll>
       <section
-        className="relative border-b border-border/30 sky-world-gradient"
+        className="relative border-b border-border/30 brand-horizon"
         aria-labelledby="pov-heading"
       >
         <div
@@ -41,8 +43,15 @@ export function PointOfViewSection() {
               About how I work →
             </Link>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-background/30 backdrop-blur-sm lg:col-span-3">
-            <p className="absolute inset-0 flex items-center justify-center p-6 text-center font-mono text-xs uppercase tracking-[0.14em] text-foreground/60">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-border/40 lg:col-span-3">
+            <Image
+              src={BRAND_MEDIA.crocTextureDark.src}
+              alt={BRAND_MEDIA.crocTextureDark.alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 25vw"
+            />
+            <p className="absolute inset-x-0 bottom-0 border-t border-brand-clean/15 bg-brand-ink/70 px-4 py-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-brand-clean/80 backdrop-blur-sm">
               Human judgment, engineered
             </p>
           </div>

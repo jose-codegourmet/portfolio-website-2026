@@ -4,14 +4,14 @@ import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { SKY_WORLD } from "@/constants/sky-world-content";
+import { HERO_FILM } from "@/constants/hero-film-content";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FRAME_COUNT = SKY_WORLD.hero.frameCount;
-const POSTER = SKY_WORLD.hero.poster;
-const framePath = (i: number) => SKY_WORLD.hero.framePath(i);
+const FRAME_COUNT = HERO_FILM.frameCount;
+const POSTER = HERO_FILM.poster;
+const framePath = (i: number) => HERO_FILM.framePath(i);
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(false);
@@ -37,7 +37,7 @@ export type ScrollVideoScrubProps = {
 export function ScrollVideoScrub({
   children,
   className,
-  scrollDistance = "+=350%",
+  scrollDistance = "+=250%",
 }: ScrollVideoScrubProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);

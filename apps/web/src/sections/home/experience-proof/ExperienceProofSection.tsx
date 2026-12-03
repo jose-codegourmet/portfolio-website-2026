@@ -6,7 +6,7 @@ export function ExperienceProofSection() {
   return (
     <RevealOnScroll>
       <section
-        className="relative border-b border-border/30 sky-world-gradient"
+        className="relative border-b border-border/30 brand-horizon"
         aria-labelledby="proof-heading"
       >
         <div

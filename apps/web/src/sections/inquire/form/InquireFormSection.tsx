@@ -223,7 +223,8 @@ export function InquirePartnershipSection() {
             <div
               className="absolute inset-0 opacity-80"
               style={{
-                backgroundImage: "url(/images/brand/hero-signal-light.svg)",
+                backgroundImage: "url(/images/brand/croc-hero.jpg)",
+                backgroundPosition: "center",
                 backgroundSize: "cover",
               }}
               aria-hidden

@@ -1,15 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll/RevealOnScroll";
+import { BRAND_MEDIA } from "@/constants/hero-film-content";
 import { CAPABILITIES } from "@/constants/portfolio-content";
 import { ROUTES } from "@/constants/routes";
-import { SKY_WORLD } from "@/constants/sky-world-content";
 
 export function CapabilitiesPreviewSection() {
   return (
     <RevealOnScroll>
       <section
-        className="relative border-b border-border/30 sky-world-gradient"
+        className="relative border-b border-border/30 brand-horizon"
         aria-labelledby="capabilities-preview-heading"
       >
         <div
@@ -74,7 +74,7 @@ export function CapabilitiesPreviewSection() {
 
           <div className="pointer-events-none absolute -bottom-8 right-0 hidden w-48 opacity-30 lg:block">
             <Image
-              src={SKY_WORLD.character.src}
+              src={BRAND_MEDIA.crocHero.src}
               alt=""
               width={192}
               height={108}

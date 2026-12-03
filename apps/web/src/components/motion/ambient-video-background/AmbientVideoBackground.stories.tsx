@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { SKY_WORLD } from "@/constants/sky-world-content";
+import { HERO_FILM } from "@/constants/hero-film-content";
 import { AmbientVideoBackground } from "./AmbientVideoBackground";
 
 const meta: Meta<typeof AmbientVideoBackground> = {
@@ -17,8 +17,8 @@ type Story = StoryObj<typeof AmbientVideoBackground>;
 
 export const Default: Story = {
   args: {
-    src: SKY_WORLD.hero.video,
-    poster: SKY_WORLD.hero.poster,
+    src: HERO_FILM.video,
+    poster: HERO_FILM.poster,
     children: (
       <div className="relative z-10 flex h-full items-center justify-center">
         <h2 className="font-display text-4xl text-white md:text-6xl">Ambient loop</h2>
