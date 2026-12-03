@@ -1,29 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useIsMobile } from "@/lib/useIsMobile";
 import { Arrow, Emo } from "../ui/Glyph";
 
 const ROT_WORDS = ["developer", "designer", "builder", "engineer", "visionary"];
-const clockFmt = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: false,
-  timeZone: "Asia/Manila",
-});
-
-function Clock() {
-  const [time, setTime] = useState("GMT+8");
-  useEffect(() => {
-    const tick = () => setTime(`${clockFmt.format(new Date())} GMT+8`);
-    tick();
-    const t = window.setInterval(tick, 30000);
-    return () => window.clearInterval(t);
-  }, []);
-  return <span id="clock">{time}</span>;
-}
 
 /** Cycles the last word of the headline, resizing its box to each word. */
 function RotatingWord() {
@@ -190,15 +173,6 @@ export function Hero() {
           <p className="intro-who">
             <b>Jose Adrian Buctuanon</b> <span className="muted">Senior Full-Stack Engineer</span>
           </p>
-          <div className="intro-pills">
-            <span className="pill pill-line">
-              <i className="dot" aria-hidden="true" />
-              Available for the right team
-            </span>
-            <span className="pill pill-line">
-              Cebu, PH · <Clock />
-            </span>
-          </div>
         </div>
         <div className="hero-main">
           <div className="hero-copy">

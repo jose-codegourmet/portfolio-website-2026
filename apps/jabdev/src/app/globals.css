@@ -876,7 +876,6 @@ html.case-open { overflow: hidden; }
 .intro-who b { font-family: var(--display); font-weight: 600; margin-right: .35em; }
 .intro-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .intro-pills .pill { cursor: default; font-variant-numeric: tabular-nums; }
-.intro .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 25%, transparent); }
 
 /* Section heads: heading owns the whole row */
 .sec-head h2 { grid-column: 1 / -1; font-size: clamp(3rem, 8vw, 8.5rem); line-height: .9; }
