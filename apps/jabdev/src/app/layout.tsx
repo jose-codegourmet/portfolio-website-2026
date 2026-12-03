@@ -6,6 +6,7 @@ import { InquireSection } from "@/components/chrome/InquireSection";
 import { Loader } from "@/components/chrome/Loader";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
 import { BgChar } from "@/components/effects/BgChar";
+import { GoTip } from "@/components/effects/GoTip";
 import { SmoothScroll } from "@/components/effects/SmoothScroll";
 import { GLYPH_SPRITE } from "@/lib/sprite";
 import "lenis/dist/lenis.css";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteChrome />
         <div className="rails" aria-hidden="true" />
         <BgChar />
+        <GoTip />
         {children}
         <InquireSection />
       </body>

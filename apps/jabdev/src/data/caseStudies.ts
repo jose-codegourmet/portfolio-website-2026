@@ -129,6 +129,33 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Google Analytics",
     ],
   },
+  dolancargo: {
+    problem:
+      "A boom truck and heavy equipment rental in Lapu-Lapu City gets its jobs by phone, so its site had one job: show what the trucks can lift and haul, prove it with real jobs, and get people to call or text fast.",
+    solution:
+      "Designed and built Dolan Cargo's website end to end. I started with a design mock the owner could approve, then rebuilt it as a Next.js landing page with scroll-driven storytelling: a boom truck hero, a pinned gallery of real jobs, a four-step booking walkthrough and a parallax service-area scene. Every screen puts the phone numbers one tap away, with call, text and copy buttons. Metadata, structured data, an FAQ, a sitemap and a canonical domain help locals find it in search.",
+    features: [
+      "Design Mock to Production",
+      "Scroll-Driven Storytelling",
+      "Call-First Contact",
+      "Recent Jobs Gallery",
+      "Local SEO",
+      "Responsive & Reduced Motion",
+      "Monorepo & Vercel Deploys",
+    ],
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Motion",
+      "Lenis",
+      "Turborepo",
+      "PNPM",
+      "Vercel",
+      "HTML",
+      "CSS",
+    ],
+  },
   equilibrium: {
     problem:
       "Equilibrium's legacy WordPress site and MySQL data had outgrown their setup, making content across its product range hard to publish and maintain.",
@@ -370,6 +397,44 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Photoshop",
       "Illustrator",
       "Google Analytics",
+    ],
+  },
+  rotra: {
+    problem:
+      "Badminton open play runs on paper lists and group chats: someone has to fill courts fairly, track who has played, collect fees and post results, and players have no record that follows them from club to club. One app couldn't serve club operators, players and the platform owner at once.",
+    solution:
+      "Built ROTRA as a set of connected systems instead of one app. The Queue app is where clubs run a live session: courts, the shared queue, match requests, auto queue, payments and results. The Player app gives every player a profile, weekly performance and a shared rank across clubs. The Admin app runs clubs, licenses, players and ranking settings. A public session page lets anyone check a session and ask to join without signing in. Every app has a full dark mode that follows the device setting or a toggle, driven by one set of shared theme tokens, so every screen works in light or dark without extra work. All of it lives in one Turborepo: three Next.js apps on shared UI, data, schema and database packages, with the core queue rules written once in Go and compiled to WebAssembly so server and device run the same logic. One Vercel Services project releases every app together.",
+    features: [
+      "Queue App",
+      "Player App",
+      "Admin App",
+      "Public Session Page",
+      "Dark Mode Everywhere",
+      "Shared Packages",
+      "Go Rules in WebAssembly",
+      "One-Release Deploys",
+    ],
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zod",
+      "Prisma",
+      "Supabase",
+      "PostgreSQL",
+      "Go",
+      "WebAssembly",
+      "Turborepo",
+      "PNPM",
+      "Storybook",
+      "Playwright",
+      "Vitest",
+      "Vercel",
+      "OpenTelemetry",
+      "Grafana",
+      "Biome",
     ],
   },
   runpacers: {

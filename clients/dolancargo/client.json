@@ -1,0 +1,11 @@
+{
+  "client_name": "Dolan Cargo",
+  "client_logo": "",
+  "client_overview": "./client_overview.md",
+  "client_link": ["https://dolancargo.com/"],
+  "client_role": "Designer & Developer",
+  "techstack": ["Next.js", "React", "TypeScript", "Motion", "Lenis", "Turborepo", "PNPM", "Vercel", "HTML", "CSS"],
+  "major_features": "./major_features.md",
+  "business_impact": "Gave a phone-driven equipment rental a fast, search-ready site that shows real jobs and puts the phone numbers one tap away on every screen.",
+  "assets": []
+}

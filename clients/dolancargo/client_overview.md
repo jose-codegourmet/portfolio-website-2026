@@ -1,0 +1,1 @@
+Dolan Cargo rents out boom trucks and mini backhoes with operators from Lapu-Lapu City, Cebu. The crew lifts containers, steel and gensets, hauls heavy equipment, and delivers across Mactan, Metro Cebu and out-of-town routes in Cebu province. Bookings come in by phone call or text.

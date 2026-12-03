@@ -1,0 +1,11 @@
+{
+  "client_name": "ROTRA",
+  "client_logo": "",
+  "client_overview": "./client_overview.md",
+  "client_link": ["https://www.rotra.club/"],
+  "client_role": "Founder & Product Engineer",
+  "techstack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod", "Prisma", "Supabase", "PostgreSQL", "Go", "WebAssembly", "Turborepo", "PNPM", "Storybook", "Playwright", "Vitest", "Vercel", "OpenTelemetry", "Grafana", "Biome"],
+  "major_features": "./major_features.md",
+  "business_impact": "Turns badminton open play from paper lists and group chats into connected systems for clubs, players and the platform owner, released together from one monorepo.",
+  "assets": []
+}

@@ -386,6 +386,8 @@ export function WorkQuote() {
             loading="lazy"
             draggable={false}
             data-b={v.b}
+            data-go={v.n === "shuttle" ? "https://www.rotra.club/" : undefined}
+            data-go-label={v.n === "shuttle" ? "Go to rotra.club" : undefined}
             data-r={v.r}
             style={{ left: `${v.x}%`, top: `${v.y}%`, "--s": v.s } as React.CSSProperties}
           />

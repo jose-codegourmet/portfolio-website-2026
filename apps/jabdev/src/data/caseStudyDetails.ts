@@ -7,6 +7,7 @@ export const PROJECT_LINKS: Record<string, string[]> = {
   chatsi: ["https://www.chatsi.ai/"],
   connexiocloud: ["https://connexiocloud.com/"],
   cpucoin: ["https://cpucoin.io/"],
+  dolancargo: ["https://dolancargo.com/"],
   equilibrium: ["https://equilibrium.com/"],
   fitcover: ["https://fitcover.com/"],
   hangtimegear: ["https://www.hangtimegear.com/"],
@@ -16,6 +17,7 @@ export const PROJECT_LINKS: Record<string, string[]> = {
   netcare: ["https://www.netcare.co.za/"],
   ourmoneymarket: ["https://ourmoneymarket.com/"],
   "palazzo-flower": ["https://www.palazzo-flower.com/"],
+  rotra: ["https://www.rotra.club/"],
   runpacers: ["https://runpacers.com/"],
   sbx: ["https://sbx.com/"],
   sympl: ["https://gosympl.com/"],
@@ -117,6 +119,36 @@ export const PROJECT_WORK: Record<string, WorkItem[]> = {
     {
       t: "Lightweight React Alternative",
       d: "A lean React-like runtime that shipped interactive UI with a much smaller footprint.",
+    },
+  ],
+  dolancargo: [
+    {
+      t: "Design Mock to Production",
+      d: "Built an approved design mock first, then rebuilt it as the production Next.js site.",
+    },
+    {
+      t: "Scroll-Driven Storytelling",
+      d: "A boom truck hero, pinned job slideshow, booking stepper and parallax area scene, built with Motion.",
+    },
+    {
+      t: "Call-First Contact",
+      d: "Call, text and copy buttons on every screen, with a picker when there's more than one number.",
+    },
+    {
+      t: "Recent Jobs Gallery",
+      d: "Real jobs told as problem and fix, so customers see what the trucks can handle.",
+    },
+    {
+      t: "Local SEO",
+      d: "Metadata, structured data, an FAQ, a sitemap and a canonical domain for Cebu searches.",
+    },
+    {
+      t: "Responsive & Reduced Motion",
+      d: "Separate phone layouts and a calm version for people who turn motion off.",
+    },
+    {
+      t: "Monorepo & Vercel Deploys",
+      d: "A Turborepo with the live site and the mock, each deployed to its own domain on Vercel.",
     },
   ],
   equilibrium: [
@@ -335,6 +367,40 @@ export const PROJECT_WORK: Record<string, WorkItem[]> = {
     {
       t: "Multi-Store Design",
       d: "Kept the brand's look consistent across several storefronts.",
+    },
+  ],
+  rotra: [
+    {
+      t: "Queue App",
+      d: "Where clubs run a live session: courts, the shared queue, match requests, auto queue, payments and results.",
+    },
+    {
+      t: "Player App",
+      d: "Player profiles, weekly performance, game history and one rank that follows a player across clubs.",
+    },
+    {
+      t: "Admin App",
+      d: "The platform owner's tools for clubs, licenses, players, contact-change requests and ranking settings.",
+    },
+    {
+      t: "Public Session Page",
+      d: "A shareable session link anyone can open without signing in, built once and shown by both Queue and Player.",
+    },
+    {
+      t: "Dark Mode Everywhere",
+      d: "Full light and dark themes across every app from shared Tailwind tokens, following the device or a toggle.",
+    },
+    {
+      t: "Shared Packages",
+      d: "One UI library with Storybook, plus shared data, schema, config and database packages every app builds on.",
+    },
+    {
+      t: "Go Rules in WebAssembly",
+      d: "Core queue rules written once in Go and compiled to WebAssembly, so the server and the device agree.",
+    },
+    {
+      t: "One-Release Deploys",
+      d: "One Vercel Services project ships every app to its own subdomain together, with OpenTelemetry tracing.",
     },
   ],
   runpacers: [

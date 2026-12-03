@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
+const ROTRA = "https://www.rotra.club/";
 const ALL = ["cursor", "bolt", "computer", "shuttle", "heart", "coffee", "code", "sparkle"];
 const DEPTH = {
   far: { k: 0.12, sz: 0.5, w: 0.42 },
@@ -123,6 +124,11 @@ export function VoxelField({ layout }: { layout?: VoxPlacement[] }) {
         seen.push({ name, ...range });
         const el = document.createElement("div");
         el.className = `vox vox-${d} in`;
+        /* the shuttlecock links to ROTRA (GoTip shows the tooltip and opens it) */
+        if (name === "shuttle") {
+          el.dataset.go = ROTRA;
+          el.dataset.goLabel = "Go to rotra.club";
+        }
         el.style.cssText = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--s:${s.toFixed(0)}px;--r:${(Math.random() * 44 - 22).toFixed(1)}deg;--d:${(3.2 + Math.random() * 3.4).toFixed(2)}s;--dl:${(-Math.random() * 4).toFixed(2)}s;--ad:${(Math.min(n, 8) * 0.07).toFixed(2)}s`;
         const img = document.createElement("img");
         img.src = `/vox/${name}.webp`;

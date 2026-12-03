@@ -1,0 +1,1 @@
+ROTRA is the badminton session operating system ("Run the game"). Clubs use it to run open-play sessions, courts and a shared queue; players get profiles and a shared rank across clubs; the platform owner manages clubs, licenses and ranking settings. Source repo: rotra-v2 (badminton_startup).

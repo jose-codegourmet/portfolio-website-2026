@@ -8,7 +8,7 @@ type Props = { shots: string[]; title: string };
 
 /**
  * Case study screenshots as a draggable carousel whose sides fade out. Clicking a screenshot
- * opens it full size in a dialog, where the arrows (or arrow keys) move between screenshots.
+ * opens a fullscreen viewer that you can drag or swipe through, or step with the arrows / arrow keys.
  */
 export function ShotCarousel({ shots, title }: Props) {
   const [viewportRef, embla] = useEmblaCarousel({
@@ -17,23 +17,19 @@ export function ShotCarousel({ shots, title }: Props) {
     containScroll: false,
   });
   const [open, setOpen] = useState<number | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
   const alt = (k: number) => `${title} screen ${k + 1}`;
 
   const prev = useCallback(() => embla?.scrollPrev(), [embla]);
   const next = useCallback(() => embla?.scrollNext(), [embla]);
 
-  /* open the dialog on the clicked screenshot (Embla swallows the click that ends a drag) */
-  const show = (k: number) => setOpen(k);
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open !== null && !d.open) d.showModal();
-    if (open === null && d.open) d.close();
-  }, [open]);
-
-  const step = (dir: 1 | -1) =>
-    setOpen((k) => (k === null ? k : (k + dir + shots.length) % shots.length));
+  /* closing the viewer leaves the inline carousel on the last screenshot viewed */
+  const close = useCallback(
+    (last: number) => {
+      setOpen(null);
+      embla?.scrollTo(last, true);
+    },
+    [embla],
+  );
 
   return (
     <div className="shots">
@@ -44,7 +40,7 @@ export function ShotCarousel({ shots, title }: Props) {
               key={s}
               type="button"
               className="shots-slide"
-              onClick={() => show(k)}
+              onClick={() => setOpen(k)}
               aria-label={`Open ${alt(k)} full size`}
             >
               <Pic src={s} alt={alt(k)} loading="lazy" decoding="async" draggable={false} />
@@ -73,44 +69,156 @@ export function ShotCarousel({ shots, title }: Props) {
         </div>
       ) : null}
 
-      <dialog
-        ref={dialog}
-        className="shots-lb"
-        aria-label={open === null ? "Screenshot" : alt(open)}
-        onClose={() => setOpen(null)}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setOpen(null);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") step(-1);
-          if (e.key === "ArrowRight") step(1);
-        }}
-      >
-        {open !== null ? (
-          <>
-            {/* biome-ignore lint/performance/noImgElement: full-size view of a static export screenshot */}
-            <img src={shots[open]} alt={alt(open)} className="shots-lb-img" />
-            <div className="shots-lb-bar">
-              <span className="shots-lb-n">
-                {open + 1} / {shots.length}
-              </span>
-              {shots.length > 1 ? (
-                <>
-                  <button type="button" className="pill pill-line" onClick={() => step(-1)}>
-                    &larr; Prev
-                  </button>
-                  <button type="button" className="pill pill-line" onClick={() => step(1)}>
-                    Next &rarr;
-                  </button>
-                </>
-              ) : null}
-              <button type="button" className="pill pill-signal" onClick={() => setOpen(null)}>
-                Close
-              </button>
-            </div>
-          </>
-        ) : null}
-      </dialog>
+      {open !== null ? (
+        <Viewer shots={shots} start={open} alt={alt} title={title} onClose={close} />
+      ) : null}
     </div>
+  );
+}
+
+type ViewerProps = {
+  shots: string[];
+  start: number;
+  title: string;
+  alt: (k: number) => string;
+  onClose: (last: number) => void;
+};
+
+/** Fullscreen dialog with its own Embla carousel, mounted only while open so it starts on `start`. */
+function Viewer({ shots, start, title, alt, onClose }: ViewerProps) {
+  const many = shots.length > 1;
+  const [ref, embla] = useEmblaCarousel({
+    loop: many,
+    align: "center",
+    startIndex: start,
+    duration: 28,
+    watchDrag: many,
+  });
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [cur, setCur] = useState(start);
+  const curRef = useRef(start);
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+
+  useEffect(() => {
+    if (!embla) return;
+    const onSelect = () => {
+      const i = embla.selectedScrollSnap();
+      curRef.current = i;
+      setCur(i);
+    };
+    const onDown = () => setDragging(true);
+    const onUp = () => setDragging(false);
+    embla.on("select", onSelect).on("pointerDown", onDown).on("pointerUp", onUp).on("settle", onUp);
+    return () => {
+      embla
+        .off("select", onSelect)
+        .off("pointerDown", onDown)
+        .off("pointerUp", onUp)
+        .off("settle", onUp);
+    };
+  }, [embla]);
+
+  const finish = () => onClose(curRef.current);
+  const n = (k: number) => String(k + 1).padStart(2, "0");
+
+  return (
+    <dialog
+      ref={dialog}
+      className={`slb${dragging ? " is-dragging" : ""}`}
+      aria-label={`${title} screenshots`}
+      data-lenis-prevent
+      onCancel={(e) => {
+        e.preventDefault();
+        finish();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") embla?.scrollPrev();
+        if (e.key === "ArrowRight") embla?.scrollNext();
+        if (e.key === "Escape") {
+          e.preventDefault();
+          finish();
+        }
+      }}
+    >
+      <div className="slb-top">
+        <p className="slb-count" aria-live="polite">
+          <b>{n(cur)}</b>
+          <span>/ {n(shots.length - 1)}</span>
+        </p>
+        <p className="slb-title">{title}</p>
+        <button type="button" className="slb-btn slb-close" onClick={finish} aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div className="slb-vp" ref={ref}>
+        <div className="slb-track">
+          {shots.map((s, k) => (
+            <div
+              key={s}
+              className={`slb-slide${k === cur ? " is-on" : ""}`}
+              aria-hidden={k !== cur}
+              onClick={(e) => {
+                if (e.target === e.currentTarget) finish();
+              }}
+            >
+              {/* biome-ignore lint/performance/noImgElement: full-size view of a static export screenshot */}
+              <img
+                src={s}
+                alt={alt(k)}
+                className="slb-img"
+                draggable={false}
+                decoding="async"
+                loading={Math.abs(k - start) <= 1 ? "eager" : "lazy"}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {many ? (
+        <>
+          <button
+            type="button"
+            className="slb-btn slb-prev"
+            onClick={() => embla?.scrollPrev()}
+            aria-label="Previous screenshot"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="slb-btn slb-next"
+            onClick={() => embla?.scrollNext()}
+            aria-label="Next screenshot"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <div className="slb-dots">
+            {shots.map((s, k) => (
+              <button
+                key={s}
+                type="button"
+                className={k === cur ? "is-on" : undefined}
+                onClick={() => embla?.scrollTo(k)}
+                aria-label={`Go to screenshot ${k + 1}`}
+                aria-current={k === cur ? "true" : undefined}
+              />
+            ))}
+          </div>
+        </>
+      ) : null}
+    </dialog>
   );
 }
