@@ -403,7 +403,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     problem:
       "Badminton open play runs on paper lists and group chats: someone has to fill courts fairly, track who has played, collect fees and post results, and players have no record that follows them from club to club. One app couldn't serve club operators, players and the platform owner at once.",
     solution:
-      "Built ROTRA as a set of connected systems instead of one app. The Queue app is where clubs run a live session: courts, the shared queue, match requests, auto queue, payments and results. The Player app gives every player a profile, weekly performance and a shared rank across clubs. The Admin app runs clubs, licenses, players and ranking settings. A public session page lets anyone check a session and ask to join without signing in. Every app has a full dark mode that follows the device setting or a toggle, driven by one set of shared theme tokens, so every screen works in light or dark without extra work. All of it lives in one Turborepo: three Next.js apps on shared UI, data, schema and database packages, with the core queue rules written once in Go and compiled to WebAssembly so server and device run the same logic. One Vercel Services project releases every app together.",
+      "Built ROTRA as three connected apps instead of one: Queue for clubs running live sessions, Player for profiles and a rank shared across clubs, and Admin for running the platform. They share one Turborepo, with the core queue rules written once in Go and compiled to WebAssembly so server and device run the same logic.",
     features: [
       "Queue App",
       "Player App",
@@ -469,9 +469,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   sbx: {
     problem:
-      "SBX set out to be a sharper, more transparent alternative to traditional wagering platforms. That meant bringing sportsbook, casino, chat and a VIP programme together in one responsive, real-time crypto product, built from the ground up.",
+      "SBX set out to be a sharper, more transparent alternative to traditional wagering, which meant bringing sportsbook, casino, chat and VIP together in one real-time crypto product.",
     solution:
-      "Built the core of SBX's real-time platform from the ground up: the portal shell everything plugs into, the betting module, the chat system, the tiers engine and a Strapi-backed content layer. I worked under Kirk Bentley, who defined the SBX brand, and carried that identity through the product so it feels the same from desktop to phone. The result was a scalable, feature-rich product that gave the client a launchable foundation for a competitive gaming experience.",
+      "Built the core of SBX's real-time platform from the ground up: the portal everything plugs into, the betting module, chat, the tiers engine and a Strapi content layer. Working under Kirk Bentley, who defined the SBX brand, I carried that identity through the product from desktop to phone. The result gave the client a launchable foundation for a competitive gaming experience.",
     features: [
       "Whole Portal",
       "Chat System",
@@ -484,7 +484,6 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         "Jose joined when we were a small team and built the core of SBX with us: the betting module, chat and the tiers engine. He owned the frontend foundation everything else plugged into, and kept shipping fast without cutting corners as the team grew.",
       name: "Gary Shannon",
       role: "Revision3, client for SBX",
-      draft: true,
     },
     tools: [
       "Next.js",

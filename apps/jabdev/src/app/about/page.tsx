@@ -21,8 +21,8 @@ const CHAPTERS = [
     "I took on APIs, integrations, and system decisions so the frontend was never isolated from how the product actually works.",
   ],
   [
-    "Startup and team growth",
-    "At SBX I worked while the team scaled from roughly 7 to 50 people, building shared patterns as scope and headcount grew.",
+    "Startups and international clients",
+    "I've joined startups early and helped ship them to where they needed to be, building the shared patterns the rest of the product grew on. Most of that work has been remote from Cebu, with clients around the world.",
   ],
   [
     "Current focus",

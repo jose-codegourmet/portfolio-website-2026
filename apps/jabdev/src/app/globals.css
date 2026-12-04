@@ -1509,7 +1509,8 @@ html.scrolled:not(.menu-open) .mark-av { transform: scale(.86); }
 .vox-mid { z-index: 2; }
 .vox-near { z-index: 3; }
 .vox-near img { filter: blur(.6px) drop-shadow(0 28px 34px rgba(0, 0, 0, .4)); }
-.vox-far:hover img { scale: 1; }
+/* blurred layers are scenery: no hover, no click */
+.vox-far, .vox-near { pointer-events: none; }
 @media (max-width: 760px) { .vox-near { display: none; } .vox { --s: clamp(40px, 12vw, 64px) !important; } }
 
 /* Home Labs: two big showcase cards */

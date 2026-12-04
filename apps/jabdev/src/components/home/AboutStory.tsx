@@ -13,8 +13,9 @@ export function AboutStory() {
       </StaggerItem>
       <StaggerItem as="p">
         <Emo e="1f4a1" /> Design still shapes how I build. It&apos;s how I judge hierarchy, spacing,
-        and whether an interface feels usable. At SBX I worked while the team grew from 7 to 50
-        people <Emo e="1f680" />, building shared patterns as the product and the headcount grew.
+        and whether an interface feels usable. I&apos;ve joined startups early and helped ship them
+        to where they needed to be <Emo e="1f680" />, building the shared patterns the rest of the
+        product grew on.
       </StaggerItem>
       <StaggerItem as="p">
         Right now I&apos;m focused on AI-enabled products <Emo e="1f916" />, automation, and

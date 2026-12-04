@@ -124,8 +124,9 @@ export function VoxelField({ layout }: { layout?: VoxPlacement[] }) {
         seen.push({ name, ...range });
         const el = document.createElement("div");
         el.className = `vox vox-${d} in`;
-        /* the shuttlecock links to ROTRA (GoTip shows the tooltip and opens it) */
-        if (name === "shuttle") {
+        /* the shuttlecock links to ROTRA (GoTip shows the tooltip and opens it); only the crisp
+           mid layer is interactive, the blurred far and near ones are scenery */
+        if (name === "shuttle" && d === "mid") {
           el.dataset.go = ROTRA;
           el.dataset.goLabel = "Go to rotra.club";
         }
