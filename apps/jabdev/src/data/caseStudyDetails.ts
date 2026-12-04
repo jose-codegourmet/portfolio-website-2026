@@ -436,23 +436,23 @@ export const PROJECT_WORK: Record<string, WorkItem[]> = {
   sbx: [
     {
       t: "Whole Portal",
-      d: "Built the portal shell (navigation, accounts and layout) that every other module plugs into.",
+      d: "Built the portal shell (navigation, accounts and layout) that sportsbook, casino, chat and VIP all plug into.",
     },
     {
       t: "Chat System",
-      d: "Real-time in-product chat that keeps players talking around live betting.",
+      d: "A real-time lounge chat that sits beside the action, so players keep talking around live bets.",
     },
     {
       t: "Betting Module",
-      d: "The core wagering flow, making placing and tracking bets clear and fast.",
+      d: "The core wagering flow, from odds and stakes to tracking open bets, kept clear and fast.",
     },
     {
       t: "Tiers Module",
-      d: "Player progression tiers that add a rewards layer beyond one-off bets.",
+      d: "VIP levels and badges players progress through, adding a rewards layer beyond one-off bets.",
     },
     {
       t: "Strapi Integration",
-      d: "Strapi as the content layer, so the team updates content without code changes.",
+      d: "Strapi as the content layer, so the team updates promos and pages without code changes.",
     },
   ],
   sympl: [

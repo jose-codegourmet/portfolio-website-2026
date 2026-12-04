@@ -469,9 +469,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   sbx: {
     problem:
-      "SBX needed sportsbook, casino, chat and VIP areas brought together in one responsive, real-time crypto gaming product, built from the ground up.",
+      "SBX set out to be a sharper, more transparent alternative to traditional wagering platforms. That meant bringing sportsbook, casino, chat and a VIP programme together in one responsive, real-time crypto product, built from the ground up.",
     solution:
-      "Built the core of a real-time sports betting platform from the ground up — including the betting module, chat system, tiers engine, and Strapi-backed content layer. The result was a scalable, feature-rich product that gave the client a launchable foundation for a competitive gaming experience.",
+      "Built the core of SBX's real-time platform from the ground up: the portal shell everything plugs into, the betting module, the chat system, the tiers engine and a Strapi-backed content layer. I worked under Kirk Bentley, who defined the SBX brand, and carried that identity through the product so it feels the same from desktop to phone. The result was a scalable, feature-rich product that gave the client a launchable foundation for a competitive gaming experience.",
     features: [
       "Whole Portal",
       "Chat System",
@@ -481,7 +481,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     testimonial: {
       quote:
-        "Jose joined when we were a small team and built the core of SBX with us: the betting module, chat and the tiers engine. He owned the frontend foundation everything else plugged into, and kept shipping fast without cutting corners as we grew from 7 to 50 people.",
+        "Jose joined when we were a small team and built the core of SBX with us: the betting module, chat and the tiers engine. He owned the frontend foundation everything else plugged into, and kept shipping fast without cutting corners as the team grew.",
       name: "Gary Shannon",
       role: "Revision3, client for SBX",
       draft: true,
