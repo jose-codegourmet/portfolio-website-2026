@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Quicksand } from "next/font/google";
 import localFont from "next/font/local";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <GoTip />
         {children}
         <InquireSection />
+        <Analytics />
       </body>
     </html>
   );
