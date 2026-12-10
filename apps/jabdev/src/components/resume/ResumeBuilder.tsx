@@ -29,6 +29,8 @@ type Saved = {
   paper: Paper;
   view: View;
   panel: boolean;
+  /** Upwork version: no contact details or outbound links. */
+  upwork: boolean;
   /** Per-audience on/off overrides, keyed by entry id. */
   picks: Partial<Record<Audience, Record<string, boolean>>>;
   headline: Partial<Record<Audience, string>>;
@@ -43,6 +45,7 @@ const START: Saved = {
   paper: "A4",
   view: "scroll",
   panel: true,
+  upwork: false,
   picks: {},
   headline: {},
   summary: {},
@@ -339,6 +342,22 @@ export function ResumeBuilder({ data }: { data: ResumeData }) {
           <button className="pill pill-signal" type="button" onClick={() => window.print()}>
             Print / Save PDF
           </button>
+          <button
+            className={`pill ${s.upwork ? "pill-signal" : "pill-line"}`}
+            type="button"
+            aria-pressed={s.upwork}
+            onClick={() =>
+              set(s.upwork ? { upwork: false } : { upwork: true, audience: "freelance" })
+            }
+          >
+            {s.upwork ? "Upwork version: on" : "Generate for Upwork"}
+          </button>
+          {s.upwork ? (
+            <p className="rs-note">
+              Email, links and profiles are removed, so Upwork has nothing to flag. Click again to
+              put them back.
+            </p>
+          ) : null}
           <button className="pill pill-line" type="button" onClick={copy}>
             {copied ? "Copied" : "Copy as text"}
           </button>
@@ -411,6 +430,7 @@ export function ResumeBuilder({ data }: { data: ResumeData }) {
             </div>
           ) : null}
           <p className="rs-count lbl" role="status">
+            {s.upwork ? "Upwork · " : ""}
             {s.paper} · {pages} {pages === 1 ? "page" : "pages"}
           </p>
           <button
@@ -461,6 +481,7 @@ export function ResumeBuilder({ data }: { data: ResumeData }) {
                       headline={headline}
                       summary={summary}
                       photo={photo}
+                      bare={s.upwork}
                     />
                   </div>
                 </div>

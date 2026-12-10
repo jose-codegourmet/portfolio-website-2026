@@ -12,11 +12,13 @@ type Props = {
   headline: string;
   summary: string;
   photo: string | null;
+  /** Upwork version: drop contact details and outbound links. */
+  bare?: boolean;
 };
 
-const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-function Entry({ e, graphic }: { e: ResumeEntry; graphic: boolean }) {
+function Entry({ e, graphic, bare }: { e: ResumeEntry; graphic: boolean; bare: boolean }) {
   return (
     <article className="rv-entry">
       <header className="rv-eh">
@@ -42,12 +44,12 @@ function Entry({ e, graphic }: { e: ResumeEntry; graphic: boolean }) {
           <b>Technologies:</b> {e.tech.join(", ")}
         </p>
       )}
-      {e.links?.length ? (
+      {e.links?.length && !bare ? (
         <p className="rv-links">
           {e.links.map((l, i) => (
             <span key={l}>
               {i > 0 ? " · " : null}
-              <a href={l}>{bare(l)}</a>
+              <a href={l}>{host(l)}</a>
             </span>
           ))}
         </p>
@@ -57,7 +59,17 @@ function Entry({ e, graphic }: { e: ResumeEntry; graphic: boolean }) {
 }
 
 /** The printable sheet. Graphic and recruiter modes share the content; CSS and a few wrappers differ. */
-export function ResumeSheet({ ref, data, mode, audience, on, headline, summary, photo }: Props) {
+export function ResumeSheet({
+  ref,
+  data,
+  mode,
+  audience,
+  on,
+  headline,
+  summary,
+  photo,
+  bare = false,
+}: Props) {
   const graphic = mode === "graphic";
   const cut = data.name.lastIndexOf(" ");
   const [first, last] = [data.name.slice(0, cut), data.name.slice(cut + 1)];
@@ -65,7 +77,7 @@ export function ResumeSheet({ ref, data, mode, audience, on, headline, summary, 
   const clients = data.clients.filter((e) => on.has(e.id));
   const projects = data.projects.filter((p) => on.has(p.id));
   const skills = data.skills.filter((k) => on.has(k.id));
-  const contact = data.contact.filter((c) => c.in.includes(audience));
+  const contact = bare ? [] : data.contact.filter((c) => c.in.includes(audience));
   const paras = summary
     .split(/\n{2,}/)
     .map((p) => p.trim())
@@ -87,7 +99,7 @@ export function ResumeSheet({ ref, data, mode, audience, on, headline, summary, 
     <section className="rv-sec">
       <h2>Experience</h2>
       {employment.map((e) => (
-        <Entry key={e.id} e={e} graphic={graphic} />
+        <Entry key={e.id} e={e} graphic={graphic} bare={bare} />
       ))}
     </section>
   ) : null;
@@ -96,7 +108,7 @@ export function ResumeSheet({ ref, data, mode, audience, on, headline, summary, 
     <section className="rv-sec">
       <h2>{employment.length ? "Independent & Client Work" : "Experience"}</h2>
       {clients.map((e) => (
-        <Entry key={e.id} e={e} graphic={graphic} />
+        <Entry key={e.id} e={e} graphic={graphic} bare={bare} />
       ))}
     </section>
   ) : null;
@@ -238,10 +250,10 @@ export function ResumeSheet({ ref, data, mode, audience, on, headline, summary, 
         </div>
         <aside className="rv-side">
           <section className="rv-sec">
-            <h2>Contact</h2>
+            <h2>{bare ? "Location" : "Contact"}</h2>
             <dl className="rv-dl">
               <div>
-                <dt>Location</dt>
+                {bare ? null : <dt>Location</dt>}
                 <dd>{data.location}</dd>
               </div>
               {contact.map((c) => (
