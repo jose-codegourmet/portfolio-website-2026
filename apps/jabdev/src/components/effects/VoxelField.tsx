@@ -14,7 +14,7 @@ type Depth = keyof typeof DEPTH;
 
 /* near voxels avoid everything; mid avoid text + anything clickable; far only avoid text */
 const OBST =
-  "h1, h2, h3, p, li, label, input, textarea, .pill, .tab, .card .media, .pg-card-media, .item > button, img:not(.vox img), .ring, .cs-meta, .lm-track, .marks .logo, .cap-tile, .cap-card, .cp-img, .lb-img, .iq-side, .ab-fig, .menu-face, .intro, .gs-ul, .qx, .say, .big-mail, .inq-figure, .socials, .tabs, .rig";
+  "h1, h2, h3, p, li, label, input, textarea, .pill, .tab, .card .media, .pg-card-media, .item > button, img:not(.vox img), .ring, .cs-meta, .lm-track, .marks .logo, .cap-tile, .cap-card, .cp-img, .lb-img, .ab-fig, .menu-face, .intro, .gs-ul, .qx, .say, .big-mail, .inq-figure, .socials, .tabs, .rig";
 const TEXTY = "h1, h2, h3, p, li, label, .say, .qx";
 const TEXT_ONLY = "h1, h2, h3, p, li, label, .say, .qx, .big-mail, .intro, .cs-meta";
 const CLICKY =

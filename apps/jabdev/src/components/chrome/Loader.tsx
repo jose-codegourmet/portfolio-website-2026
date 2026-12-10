@@ -17,6 +17,33 @@ const FADE_MS = 700;
 /* page changes: cover, swap the page underneath, hold a beat, reveal */
 const COVER_MS = 380;
 const NAV_MIN_MS = 1100;
+/* links marked data-burst: lime explodes from the link to fill the screen before the loader */
+const BURST_MS = 620;
+
+/** Grow a lime circle from the element's centre until it covers the viewport, then call `done`. */
+function burst(from: Element, done: () => void) {
+  const r = from.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const el = document.createElement("div");
+  el.className = "burst";
+  document.body.append(el);
+  const grow = el.animate(
+    [
+      { clipPath: `circle(${Math.max(r.width, r.height) / 2}px at ${x}px ${y}px)` },
+      { clipPath: `circle(${far + 40}px at ${x}px ${y}px)` },
+    ],
+    { duration: BURST_MS, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" },
+  );
+  grow.finished.then(() => {
+    done();
+    /* the loader is up underneath; fade the burst off it so the two limes blend */
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).finished.then(
+      () => el.remove(),
+    );
+  });
+}
 
 type Phase = "pre" | "show" | "leave" | "gone";
 
@@ -124,17 +151,25 @@ export function Loader() {
 
   /* page changes inside the site */
   useEffect(() => {
-    const go = (href: string) => {
+    const go = (href: string, instant = false) => {
       pending.current = true;
       navStart.current = performance.now();
-      cover(false);
-      later(() => router.push(href), reduced.current ? 0 : COVER_MS);
+      cover(instant);
+      later(() => router.push(href), instant || reduced.current ? 0 : COVER_MS);
     };
+    let bursting = false;
     const onClick = (e: MouseEvent) => {
       const href = internalHref(e);
       if (!href) return;
       e.preventDefault();
-      go(href);
+      if (bursting) return;
+      const from = (e.target as Element).closest("a[data-burst]");
+      if (!from || reduced.current) return go(href);
+      bursting = true;
+      burst(from, () => {
+        bursting = false;
+        go(href, true);
+      });
     };
     const onNavigate = (e: Event) => {
       const href = (e as CustomEvent<string>).detail;

@@ -217,8 +217,13 @@ export function SiteChrome() {
             </Link>
           </div>
           <div className="top-actions">
-            <Link className="pill pill-signal" href="/inquire" onClick={() => setMenuOpen(false)}>
-              Start a project
+            <Link
+              className="pill pill-signal"
+              href="/inquire"
+              data-burst
+              onClick={() => setMenuOpen(false)}
+            >
+              Let&apos;s build it
             </Link>
             <button
               className="pill pill-ghost burger"
@@ -303,8 +308,13 @@ export function SiteChrome() {
               </span>
               <span className="pill pill-line mm-pill">Cebu · GMT+8</span>
               <SocialLinks />
-              <Link className="pill pill-signal" href="/inquire" onClick={() => setMenuOpen(false)}>
-                Start a project
+              <Link
+                className="pill pill-signal"
+                href="/inquire"
+                data-burst
+                onClick={() => setMenuOpen(false)}
+              >
+                Let&apos;s build it
               </Link>
             </div>
           </div>

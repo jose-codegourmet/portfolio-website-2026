@@ -5,6 +5,17 @@ export function StateSection() {
   return (
     <section className="sec state x" aria-labelledby="state-h">
       <div className="wrap">
+        {/* GoTip shows the tooltip and opens the link, as for the other shuttlecocks */}
+        {/* biome-ignore lint/performance/noImgElement: small decorative voxel, sized by CSS */}
+        <img
+          className="state-vox"
+          src="/vox/shuttle.webp"
+          alt=""
+          loading="lazy"
+          draggable={false}
+          data-go="https://www.rotra.club/"
+          data-go-label="Go to rotra.club"
+        />
         <Stagger as="h2" className="disp" id="state-h">
           <StaggerItem as="span" className="ln">
             <span className="num">10</span> years. <Emo e="23f3" />

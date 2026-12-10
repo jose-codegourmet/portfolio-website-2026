@@ -1,11 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GREETINGS, nextGreeting } from "@/data/greetings";
 import { EMAIL } from "@/data/site";
-import { CONTACT_VOXELS } from "@/data/voxels";
 import { prefersReducedMotion } from "@/lib/motion";
-import { VoxelField } from "../effects/VoxelField";
 import { Reveal } from "../motion/Reveal";
 import { Emo } from "../ui/Glyph";
 import { GlyphText } from "../ui/GlyphText";
@@ -58,7 +57,6 @@ export function InquireSection() {
 
   return (
     <section className="inq x" id="inquire" aria-labelledby="inq-h">
-      <VoxelField layout={CONTACT_VOXELS} />
       <div className="wrap">
         <figure className="inq-figure">
           <button
@@ -111,14 +109,9 @@ export function InquireSection() {
             <button className="pill pill-lg pill-signal" type="button" id="copy" onClick={copy}>
               {copyLabel}
             </button>
-            <a
-              className="pill pill-lg pill-line"
-              href="https://joseadrianbuctuanon.dev/inquire"
-              target="_blank"
-              rel="noopener"
-            >
-              Inquiry form ↗
-            </a>
+            <Link className="pill pill-lg pill-line" href="/inquire">
+              Send project details &rarr;
+            </Link>
           </div>
           <div className="socials">
             <SocialLinks large />

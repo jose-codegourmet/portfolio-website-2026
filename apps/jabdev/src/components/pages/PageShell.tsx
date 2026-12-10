@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
-import { VoxelField } from "../effects/VoxelField";
 import { GlyphText } from "../ui/GlyphText";
 
-/** <main> for every page but home, with its own voxel layer. */
+/** <main> for every page but home. */
 export function PageMain({ children }: { children: ReactNode }) {
   return (
     <main id="page" className="page" tabIndex={-1}>
-      <VoxelField />
       {children}
     </main>
   );

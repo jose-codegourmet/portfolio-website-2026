@@ -199,9 +199,9 @@ export function Hero() {
                   <a className="pill pill-lg pill-solid" href="#work">
                     View selected work <Arrow />
                   </a>
-                  <a className="pill pill-lg pill-line" href="#inquire">
-                    Start a conversation
-                  </a>
+                  <Link className="pill pill-lg pill-line" href="/inquire">
+                    Tell me about your project or role
+                  </Link>
                 </div>
               </div>
               <Ring />

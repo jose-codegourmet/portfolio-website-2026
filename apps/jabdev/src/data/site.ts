@@ -127,7 +127,7 @@ export const NAV: NavLink[] = [
   { href: "/capabilities", label: "Capabilities", glyph: "pinwheel", blurb: "Six things I build" },
   { href: "/about", label: "About", glyph: "clover", blurb: "Design first, then code" },
   { href: "/labs", label: "Labs", glyph: "orbit", blurb: "Open-source templates" },
-  { href: "/inquire", label: "Inquire", glyph: "spark", blurb: "Say hi" },
+  { href: "/inquire", label: "Inquire", glyph: "spark", blurb: "Reply within 24 hours" },
 ];
 
 export const TABS = [
